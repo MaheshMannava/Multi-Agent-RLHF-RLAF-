@@ -8,14 +8,22 @@ I’m studying how a team of coding agents can fix software issues and improve u
 
 I use Modal for GPU jobs and have Hugging Face Jobs as a backup. Both accounts passed read-only access checks. I no longer have DGX access. I keep model features, weights, individual decisions and run manifests under ignored `runs/`. I have no human reviewers for the team’s own patches yet. HelpSteer3 provides existing human ratings for a separate reviewer experiment.
 
+## Latest experiments
+
+I expanded training to 733 Python answer pairs. On 164 validation prompts, supervised learning reached 75.6% agreement, combined PPO 74.4%, human PPO 73.5% and AI PPO 71.2%. The difference between supervised and combined PPO is inconclusive. SmolLM always selected the first position on 155 shared pairs. I won't use it for training labels without calibration.
+
+I trained a separate pairwise reward model. It reached 76.0% agreement and favored the passing patch on the one Marshmallow comparison I checked. I also trained coder LoRA adapters with PPO on synthetic Python operators using test rewards. The initial task saturated. On the harder task the coder alone improved from 21/24 to 23/24. With four roles it stayed at 21/24. I haven't trained the coder with the learned reward or measured an improvement on repository issues.
+
+The methods and limitations are in [the follow-up protocol](docs/extension.md). The [research record](reports/README.md) links to the machine-readable data and figures. Local caches live under `runs/expanded01`, `runs/coder01` and `runs/coder02`.
+
 ## First PPO experiment
 
-I trained a small decision layer on top of a frozen Qwen2.5-Coder-1.5B-Instruct reviewer. The task was to choose the better of two Python answers. I used existing HelpSteer3 human preferences and a frozen Qwen2.5-7B-Instruct AI judge. Modal ran both models on one A100, and I trained the decision layers locally with clipped PPO using their cached outputs. No separate reward model or coding model weights have been trained.
+I trained a small decision layer on top of a frozen Qwen2.5-Coder-1.5B-Instruct reviewer. The task was to choose the better of two Python answers. I used existing HelpSteer3 human preferences and a frozen Qwen2.5-7B-Instruct AI judge. Modal ran both models on one A100, and I trained the decision layers locally with clipped PPO using their cached outputs. This first pilot trained only the decision layer.
 
 - I sampled 512 training prompts and 165 validation prompts. The length filter removed 23 training pairs and one validation pair. Three AI ties were excluded from all training conditions. I used 486 training pairs and 164 validation pairs, with five seeds per feedback source.
 - Validation agreement with human preferences was 54.6% for the frozen reviewer, 73.2% with human feedback, 71.5% with AI feedback and 73.9% with both. The combined result was 0.7 percentage points higher than human alone, with a paired 95% interval of −3.9 to +5.5 points. The comparison is inconclusive.
 - After averaging over both answer orders the AI judge agreed with human preferences on 78.0% of validation pairs. Only 57.3% had a strict, consistent preference in both orders. I need to investigate this sensitivity before relying on AI patch labels.
-- I reproduced the weights and predictions of all 15 runs from cached features. See `reports/reviewer-ppo-metrics.json`, `reports/reviewer-ppo-validation.png`, `reports/reviewer-ppo-training.png` and the PPO reviewer section of `docs/experiments.md`. The local run is `runs/reviewer-pilot-01/`. These results measure answer selection. I haven't tested transfer to patch selection or improvement in bug fixes yet.
+- I reproduced the weights and predictions of all 15 runs from cached features. See `reports/reviewer-ppo-metrics.json`, `reports/reviewer-ppo-validation.png`, `reports/reviewer-ppo-training.png` and the PPO reviewer section of `docs/experiments.md`. The local run is `runs/reviewer-pilot-01/`. These results measure answer selection. The later transfer check is separate.
 
 ## Repository repair results
 
@@ -52,7 +60,7 @@ Commands and setup details are in `docs/experiments.md` and `docs/local-pipeline
 
 ## Next steps
 
-1. Compare PPO with a supervised decision layer using the same data and features. Check judge order effects, ties and a judge from another model family. Keep a separate final test set.
+1. Reserve a separate final test set and check label reliability with another independently calibrated judge.
 2. Generate multiple patches per issue with a fixed coding model. Separate training and evaluation by issue. Check whether the trained reviewer selects passing patches more often than the frozen reviewer. Keep test results hidden during selection and evaluate in isolation.
 3. Complete the single-agent and four-agent comparison with matched retrieval and budgets. Preserve the interrupted attempts, repeat across issues and report costs as well as test outcomes.
 4. Validate a reward model on repository patches before using it for PPO on the coding model. Start with the other roles fixed. Keep human dataset feedback, direct human patch labels, AI feedback and test results distinguishable.

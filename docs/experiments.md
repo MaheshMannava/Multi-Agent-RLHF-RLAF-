@@ -112,7 +112,7 @@ I use a one-step decision to isolate the feedback source. Given a Python convers
 Start at the repository root with the two prepared local JSONL files. The Modal client is pinned in `training/requirements-modal.txt`. Use a separate client environment if needed. The remote image packages are defined in `training/modal_features.py`. The first command starts a billed GPU job and requires a fresh output directory. The remaining commands run locally and reuse the saved features.
 
 ```sh
-PYTHONPATH=training python3 -B -m modal run training/modal_features.py --output runs/reviewer-replication
+PYTHONPATH=training python3 -B -m modal run training/modal_features.py::main --output runs/reviewer-replication
 .venv/bin/python -B -m training.reviewer_ppo runs/reviewer-replication runs/reviewer-replication/ppo
 .venv/bin/python -B -m training.check_reviewer runs/reviewer-replication runs/reviewer-replication/ppo
 .venv/bin/python -B -m training.plot_reviewer runs/reviewer-replication/ppo/metrics.json reports/reviewer-replication.png

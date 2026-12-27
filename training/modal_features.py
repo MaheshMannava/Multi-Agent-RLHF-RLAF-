@@ -11,13 +11,14 @@ image = (modal.Image.debian_slim(python_version="3.11")
          .env({"HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HUB_DISABLE_XET": "1"}))
 REVIEWER = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 JUDGE = "Qwen/Qwen2.5-7B-Instruct"
-REVISIONS = {REVIEWER: "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+REVISIONS = {"HuggingFaceTB/SmolLM2-1.7B-Instruct": "31b70e2e869a7173562077fd711b654946d38674",
+             REVIEWER: "2e1fd397ee46e1388853d2af2c993145b0f1098a",
              JUDGE: "a09a35458c702b33eeacc393d103063234e8bc28"}
 
 
 @app.function(image=image, gpu="A100-80GB", timeout=3600, retries=0,
               max_containers=1, scaledown_window=5, cpu=4, memory=32768)
-def extract(payload: bytes):
+def extract(payload: bytes, alternate: bool = False):
     import gc
     import time
     import torch
@@ -27,7 +28,8 @@ def extract(payload: bytes):
     meta = {"gpu": torch.cuda.get_device_name(), "torch": torch.__version__,
             "max_tokens": 4096, "models": {}}
     records = {r["id"]: {} for r in rows}
-    for model_id in (REVIEWER, JUDGE):
+    models = ("HuggingFaceTB/SmolLM2-1.7B-Instruct",) if alternate else (REVIEWER, JUDGE)
+    for model_id in models:
         tokenizer = AutoTokenizer.from_pretrained(model_id, revision=REVISIONS[model_id], padding_side="left")
         model = AutoModelForCausalLM.from_pretrained(
             model_id, revision=REVISIONS[model_id], torch_dtype=torch.bfloat16, device_map={"": 0},
@@ -57,7 +59,7 @@ def extract(payload: bytes):
                 logits = model.lm_head(last)[:, ids].float()
                 scores = (logits[:, 0] - logits[:, 1]).tolist()
                 for idx, (_, uid, swap, _) in enumerate(batch):
-                    key = "judge" if model_id == JUDGE else "reviewer"
+                    key = "judge" if model_id != REVIEWER else "reviewer"
                     rec = records[uid]
                     rec[key + str(swap)] = scores[idx]
                     if key == "reviewer":
@@ -85,3 +87,35 @@ def main(output: str = "runs/reviewer-pilot-01"):
     result = extract.remote(gzip.compress(json.dumps(inputs).encode()))
     (path / "features.json.gz").write_bytes(result)
     print(json.loads(gzip.decompress(result))["metadata"])
+
+
+@app.local_entrypoint()
+def expand(output: str):
+    from reviewer_data import prepare
+    path = Path(output)
+    if not path.resolve().is_relative_to(Path("runs").resolve()):
+        raise ValueError("Expected a new runs/ directory")
+    path.mkdir(parents=True)
+    prior = Path("runs/reviewer-pilot-01")
+    inputs, labels = prepare(Path(".local/helpsteer3"), limit=768)
+    original = json.loads((prior / "manifest.json").read_text())
+    assert all(labels[k] == v for k, v in original.items())
+    cache = json.loads(gzip.decompress((prior / "features.json.gz").read_bytes()))
+    assert set(cache["records"]) == set(original)
+    (path / "manifest.json").write_text(json.dumps(labels))
+    issue = json.loads(Path(".local/tasks/marshmallow-1343.json").read_text())
+    folder = Path("experiments/marshmallow_1343/results")
+    pair = {"id": "1343", "context": issue["problem_statement"],
+            "options": [(folder / f"json-v1-{tag}/patch.diff").read_text()
+                        for tag in ("single-02", "multi-01")]}
+    new = [r for r in inputs if r["id"] not in original] + [pair]
+    val = [r for r in inputs if labels[r["id"]]["split"] == "validation"]
+    result = json.loads(gzip.decompress(extract.remote(gzip.compress(json.dumps(new).encode()))))
+    patch = result["records"].pop("1343")
+    (path / "patch.json").write_text(json.dumps(patch))
+    cache["metadata"]["extension"] = result["metadata"]
+    cache["records"].update(result["records"])
+    (path / "features.json.gz").write_bytes(gzip.compress(json.dumps(cache).encode()))
+    print("Expansion saved", result["metadata"])
+    extra = extract.remote(gzip.compress(json.dumps(val).encode()), alternate=True)
+    (path / "alternate.gz").write_bytes(extra)
