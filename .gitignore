@@ -7,3 +7,5 @@ data/
 runs/
 logs/
 *.egg-info/
+experiments/*/results/*
+experiments/*/preferences/

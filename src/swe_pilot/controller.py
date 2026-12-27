@@ -26,9 +26,9 @@ def build_prompt(task, repository, paths):
             f"Issue:\n{task['problem_statement']}\n\n" + "\n\n".join(files))
 
 
-def propose(prompt, model, key):
+def propose(prompt, model, key, *, max_tokens=6000):
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}],
-                       "temperature": 0, "max_tokens": 6000,
+                       "temperature": 0, "max_tokens": max_tokens,
                        "reasoning": {"max_tokens": 1024}}).encode()
     request = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=body,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})

@@ -15,7 +15,7 @@ Local test execution is not a security sandbox. Run only code and patches you tr
 - With the benchmark's reference patch and the same tests: 25 pass.
 - The evaluator rejects an incorrect commit, a dirty working tree, and a candidate outside `src/`.
 - A single-request free-model attempt (`runs/free-flint-05`) produced a patch that Git applied; 25 tests passed locally. Its raw output includes extra text after the patch, which Git ignored; inspect `applied.diff` for what was actually applied. An earlier attempt produced a corrupt patch. These are development runs, not an official benchmark score.
-- No multi-agent comparison, RLHF, RLAF or PPO result exists yet.
+- These results predate the four-role workflow. See `PROJECT_STATUS.md` for the current experiment and training status.
 
 ## Show the dataset and prior results
 

@@ -1,0 +1,2 @@
+# Local client only. The remote GPU dependencies are defined in modal_features.py.
+modal==1.7.0
