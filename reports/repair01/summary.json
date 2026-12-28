@@ -1,0 +1,81 @@
+{
+  "issues": 17,
+  "usable": 17,
+  "distinct": 39,
+  "solvable": 3,
+  "single": {
+    "attempts": 51,
+    "evaluated_denominator": 51,
+    "valid": 20,
+    "passed": 3,
+    "solved": 2,
+    "input_tokens": 110667,
+    "output_tokens": 2343
+  },
+  "multi": {
+    "attempts": 51,
+    "evaluated_denominator": 51,
+    "valid": 20,
+    "passed": 1,
+    "solved": 1,
+    "input_tokens": 459737,
+    "output_tokens": 18093
+  },
+  "eligible": {
+    "n": 3,
+    "uniform": 0.3333333333333333,
+    "frozen": 0,
+    "supervised": 0.4,
+    "reward_model": 0.4,
+    "human": 0.13333333333333333,
+    "ai": 0.26666666666666666,
+    "combined": 0.3333333333333333
+  },
+  "mixed": {
+    "n": 3,
+    "uniform": 0.3333333333333333,
+    "frozen": 0,
+    "supervised": 0.4,
+    "reward_model": 0.4,
+    "human": 0.13333333333333333,
+    "ai": 0.26666666666666666,
+    "combined": 0.3333333333333333
+  },
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "stage_seconds": {
+    "planner": 9.923015770999996,
+    "investigator": 3.9020286430000084,
+    "single_coder": 2.4612269479999895,
+    "team_coder": 3.0830821250000042,
+    "reviewer": 4.320022816000005
+  },
+  "edits": {
+    "single": {
+      "syntax": 26,
+      "valid": 20,
+      "lines": 2,
+      "json": 1,
+      "unchanged": 1,
+      "bounds": 1
+    },
+    "multi": {
+      "syntax": 22,
+      "valid": 20,
+      "bounds": 3,
+      "json": 5,
+      "unchanged": 1
+    }
+  },
+  "inputs": {
+    "candidates.json": "43ca128a0baf5896eff680a02599075a4005d9cdb3abb3ada975b87115a9d527",
+    "controls.json": "e692ece1ead11d1e3ad543b1a4f2de4d822353de3b4e2a2932b3c98f04cc7d4f",
+    "generations.json": "d837018dc566cd2907271dec7b3844e232b20be5dcf3f8d78106df99687573ab",
+    "inputs.json": "4db94cfc97796945085e5f2d1928de5169cfe94cc1af1716ef73d802378d714f",
+    "outcomes.json": "67fa1205941f0e17c873e2cb967f93b28cb491f6d2e4565b898dbd62500c9454",
+    "rank-details.json": "ef1007e527c45f97343bb2c541927455154b7f5e6b20331079e2de84241553d9",
+    "rankings.json": "f41753cde3ae4ec6cc3d809af450c5d52f7ba1291a3cb27e2db28a512d2c357c",
+    "snapshots.json": "1cb6f1130cce4b860de30d31fa4aea33e9008d804dc6d882b11c35363dece41e",
+    "tasks.json": "3b0dde37d73f998dee33b369571f92dbe79292f8e3905d679afc2eb3f5f80763"
+  }
+}

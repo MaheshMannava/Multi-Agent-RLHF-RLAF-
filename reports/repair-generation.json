@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "issues": 17,
+  "attempts": 102,
+  "validation": {
+    "single": {
+      "syntax": 26,
+      "valid": 20,
+      "lines": 2,
+      "json": 1,
+      "unchanged": 1,
+      "bounds": 1
+    },
+    "multi": {
+      "syntax": 22,
+      "valid": 20,
+      "bounds": 3,
+      "json": 5,
+      "unchanged": 1
+    }
+  },
+  "distinct": 39
+}

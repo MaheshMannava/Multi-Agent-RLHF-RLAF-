@@ -1,4 +1,8 @@
-# Local coding workflow experiments
+# Experiment guide
+
+Start with [repository coder PPO](repository-ppo.md) for training, [the 17-issue study](repair-study.md) for patch generation and [blinded ranking](bench-ranking.md) for selection. The commands below describe the earlier local workflow and the reviewer pilot.
+
+## Original local workflow
 
 The experiment compares a single model request with four sequential roles: coordinator, investigator, coder, and reviewer. Both receive the same manually selected or automatically retrieved source files. `--discover` uses the issue text and traceback filenames to rank Python files under `src/`, without reading benchmark reference patches. The reviewer sees the actual evaluator output after the patch is generated. The reviewer records a review but does not revise the patch. Retrieval is deterministic and shared between workflows; the investigator does not control a search tool.
 
@@ -69,7 +73,7 @@ PYTHONPATH=src python -m swe_pilot.preferences \
   --output runs/preference-01.json
 ```
 
-The winner shown above is an example. Inspect both candidates and record the actual choice. The command checks that the task, commit, files, and shared prompt match. For structured edits, it saves the model's JSON responses along with their generated diffs. Preferences are not inferred automatically from test outcomes. I recorded one task-level AI comparison in `experiments/marshmallow_1343/preferences/ai-review-01.json`, where Codex compared the patches and test results. It has no human label or independent blind review. I still need more labelled comparisons and held-out evaluation data before training a reward model. For the planned generative PPO experiment I’ll use a trainable coding policy, a frozen reference, a learned reward model and a value model. See the [TRL reward trainer](https://huggingface.co/docs/trl/main/reward_trainer) and [PPO trainer](https://huggingface.co/docs/trl/main/ppo_trainer) documentation when implementing training.
+The winner shown above is an example. Inspect both candidates and record the actual choice. The command checks that the task, commit, files, and shared prompt match. For structured edits, it saves the model's JSON responses along with their generated diffs. Preferences are not inferred automatically from test outcomes. I recorded one task-level AI comparison in `experiments/marshmallow_1343/preferences/ai-review-01.json`, where Codex compared the patches and test results. It has no human label or independent blind review. I trained the later [reward model](extension.md) on existing HelpSteer3 preferences. The [repository PPO pilot](repository-ppo.md) uses a frozen reference, a trainable coder adapter and batch-centered rewards without a learned critic. Direct human labels on our repository patches remain future work.
 
 The [HelpSteer3 preference dataset](https://huggingface.co/datasets/nvidia/HelpSteer3) includes human-labelled coding comparisons. Its negative scores favor response 1, positive scores favor response 2, and zero represents a tie. To prepare a downloaded split, run:
 
@@ -120,3 +124,7 @@ PYTHONPATH=training python3 -B -m modal run training/modal_features.py::main --o
 ```
 
 The ignored run directory holds the manifest, model revisions, cached features, decisions and policy weights. Only aggregate metrics and figures belong in reports. Human preferences come from the dataset. None of these labels are human reviews of our own agents. This pilot uses direct preference rewards. Reward modelling and PPO for a generative coding policy remain separate experiments.
+
+## Repository coder PPO
+
+The [repository PPO protocol](repository-ppo.md) covers localized edits, training-only feedback, the split, reproduction and verification. The [completed study](../reports/repository-ppo/README.md) compares test, human-proxy, AI and combined PPO with a frozen coder. Only the coder adapters were trained.

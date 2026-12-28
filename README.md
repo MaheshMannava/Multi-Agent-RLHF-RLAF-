@@ -205,6 +205,61 @@ The repeated templates, single seed and six permitted choices limit what I can i
 
 I’ll generate multiple candidate patches per issue, hide the test results and compare the frozen reviewer, supervised classifier and PPO reviewers on the same candidates. Then I’ll run the chosen patches against the regression tests. My primary measure will be **how often each reviewer selects a passing patch when one is available**. I’ll also report how often the coder generated any passing patch at all. That separates failures in generation from failures in selection.
 
+## Progress update · 28 December 2026
+
+I completed the patch selection experiment described above. I then used the learned reward model to train the coder on repository edits for the first time.
+
+### Could the reviewer pick a passing patch?
+
+I generated 102 proposals on 17 SWE-bench Lite development issues using Qwen2.5-Coder-7B-Instruct. Of the 40 valid edits, 39 were distinct. The single request produced three passing edits across two issues. The four-role workflow produced one passing edit on a third issue.
+
+I compared 59 pairs of patches in both orders with the test results hidden. Only three issues had both passing and failing options. The supervised reviewer and the reward model each selected a passing patch 40.0% of the time, averaged across seeds and issues. Combined PPO averaged 33.3%, matching the expected rate for a random choice. Three issues are too few to draw a reliable conclusion.
+
+[Results by issue](reports/repair01/repairs.png) · [Reviewer comparison](reports/repair01/selection.png) · [Study protocol](docs/repair-study.md) · [Blinded ranking](docs/bench-ranking.md)
+
+### Did PPO help the coder fix repository bugs?
+
+I trained four LoRA adapters on Qwen2.5-Coder-1.5B-Instruct. Each received 12 PPO updates from 36 sampled edits on 12 issues. I kept the coordinator, investigator and reviewer frozen. For the human feedback condition I used the reward model trained on HelpSteer3. No human rated these patches directly.
+
+I reserved five other development issues for evaluation and sampled three edits per issue in each workflow. A valid edit changed the source and passed format and syntax checks. A passing edit also fixed the target failures and preserved previously passing tests.
+
+| Coder policy | Valid edits, coder alone | Valid edits, four roles | Passing edits per workflow |
+|---|---:|---:|---:|
+| Frozen | 7/15 | 4/15 | 1/15 |
+| PPO with test rewards | 7/15 | 5/15 | 1/15 |
+| PPO with the human preference model | 7/15 | 6/15 | 1/15 |
+| PPO with AI feedback | 7/15 | 5/15 | 1/15 |
+| PPO with all three rewards | 6/15 | 6/15 | 1/15 |
+
+**Training changed the coder’s responses, but no adapter produced a new passing fix.** Every policy repeated the frozen coder’s success on pvlib #1154. The five evaluation issues had appeared in the earlier study. I used manually selected code blocks, one training seed and targeted tests. The benchmark test split remains untouched.
+
+![Repository PPO training rewards, policy loss, KL divergence and clipping](reports/repository-ppo/training.png)
+
+Only 57 of 144 training attempts yielded valid edits. None of the 21 preference comparisons included both a passing and a failing patch. My next step is to improve edit validity and collect more distinct alternatives on the training issues before repeating PPO with multiple seeds and fresh evaluation issues.
+
+[Full results and four figures](reports/repository-ppo/README.md) · [Training diagram and protocol](docs/repository-ppo.md) · [PPO implementation](training/repair_gpu.py) · [Reward functions](training/repair_policy.py) · [Training data](reports/repository-ppo/training.csv) · [Evaluation counts](reports/repository-ppo/validation.csv)
+
+<details>
+<summary>Verify the new reports and redraw the six figures</summary>
+
+With the local environment described below, check the new aggregate files from the repository root.
+
+```bash
+shasum -a 256 -c reports/repository-checksums.sha256
+```
+
+The base environment skips two optional tests. With PyTorch and the [Modal client](training/requirements-modal.txt) installed, the full suite runs offline. To redraw the six repository figures from the included tables without overwriting the originals, use a fresh ignored directory.
+
+```bash
+mkdir -p runs/figures/repair runs/figures/ppo
+cp reports/repair01/{issues.csv,summary.json} runs/figures/repair/
+cp reports/repository-ppo/{training.csv,validation.csv,summary.json} runs/figures/ppo/
+.venv/bin/python -B -m bench.plot runs/figures/repair
+.venv/bin/python -B -m training.repair_plots runs/figures/ppo
+```
+
+</details>
+
 ## Reproduction
 
 The figures, aggregate metrics and [repair ledger](reports/repair.csv) are in this repository. To check the project tooling and verify the expanded result files from the repository root, I use Python 3.12 and the following commands. They require no GPU or model credentials.

@@ -6,7 +6,7 @@ I compare Qwen and SmolLM on the intersection of validation pairs each can score
 
 I also fit a separate pairwise logistic reward model on human labels. Its scalar score is the preference margin relative to a fixed alternative. As an exploratory transfer check I use the only structured-edit pair from the two-issue pilot with one passing and one failing patch. I supply the issue and diffs without test outcomes. One development case cannot validate repository transfer.
 
-I will test the coder update separately on bounded Python expressions with an objective checker. I will keep the learned preference reward separate from correctness and report failures as well as improvements. No final test data will be used to select a model.
+I tested the coder update on bounded Python expressions with an objective checker. This experiment used only test rewards. I reserved the learned preference reward for the later repository pilot. No final test data was used to select a model.
 
 ## Controlled coder experiment
 
@@ -40,9 +40,9 @@ I retained 733 of 768 training pairs after 32 length exclusions and three AI tie
 
 On the 155 common validation pairs Qwen kept the same answer in both orders on 88, switched answers on 65 and had a raw tie on two. SmolLM chose position A in both orders on all 155. After subtracting the reversed margin the scores were 77.4% and 64.5% respectively. The latter depends entirely on differences in preference strength. I would exclude this judge from the training reward pending prompt calibration.
 
-The separate pairwise reward model reached 76.0%. All five seeds preferred the passing patch on Marshmallow 1343. The frozen reviewer picked the failing patch. The same example was reused across seeds, so this is one transfer observation. In reviewer.json the patch fields count selections of the passing patch across five seeds, except frozen_margin which is a single 0/1 indicator. This reward model has not been used to optimize the coder.
+The separate pairwise reward model reached 76.0%. All five seeds preferred the passing patch on Marshmallow 1343. The frozen reviewer picked the failing patch. The same example was reused across seeds, so this is one transfer observation. In reviewer.json the patch fields count selections of the passing patch across five seeds, except frozen_margin which is a single 0/1 indicator. I later used the mean of these five reward vectors for [repository coder PPO](repository-ppo.md).
 
-The first coder task saturated at 24/24 in every configuration. In the harder follow-up, the coder alone changed two wrong choices to correct choices (21/24 to 23/24). Both involved the phrase “distinct in value from”. With the other roles present the choices stayed identical (21/24). Each set used 96 training and 24 evaluation items. Repeated templates and a single seed preclude broad conclusions. My next experiment is to compare patch selection on new issues before applying the learned reward to repository edits.
+The first coder task saturated at 24/24 in every configuration. In the harder follow-up, the coder alone changed two wrong choices to correct choices (21/24 to 23/24). Both involved the phrase “distinct in value from”. With the other roles present the choices stayed identical (21/24). Each set used 96 training and 24 evaluation items. Repeated templates and a single seed preclude broad conclusions. The [blinded patch study](repair-study.md) and [repository training report](../reports/repository-ppo/README.md) document the subsequent transfer experiments.
 
 To export the initial ceiling check alongside the harder task, run the following from the repository root after generating the comparison.
 

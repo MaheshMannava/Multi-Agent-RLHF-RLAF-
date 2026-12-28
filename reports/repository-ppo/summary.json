@@ -1,0 +1,329 @@
+{
+  "settings": {
+    "train": [
+      [
+        "pydicom__pydicom-901",
+        "pydicom__pydicom-1694",
+        "pvlib__pvlib-python-1072"
+      ],
+      [
+        "pylint-dev__astroid-1978",
+        "pvlib__pvlib-python-1707",
+        "pylint-dev__astroid-1333"
+      ],
+      [
+        "marshmallow-code__marshmallow-1343",
+        "pylint-dev__astroid-1268",
+        "pvlib__pvlib-python-1606"
+      ],
+      [
+        "pydicom__pydicom-1139",
+        "pylint-dev__astroid-1196",
+        "pydicom__pydicom-1413"
+      ]
+    ],
+    "validation": [
+      "marshmallow-code__marshmallow-1359",
+      "pvlib__pvlib-python-1154",
+      "pydicom__pydicom-1256",
+      "pylint-dev__astroid-1866",
+      "pvlib__pvlib-python-1854"
+    ],
+    "arms": [
+      "frozen",
+      "test",
+      "human",
+      "ai",
+      "combined"
+    ],
+    "seed": 19,
+    "samples": 3,
+    "updates": 3,
+    "lr": 3e-05,
+    "clip": 0.2,
+    "beta": 0.05,
+    "budget": 128
+  },
+  "model": {
+    "coder": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "judge": "Qwen/Qwen2.5-7B-Instruct",
+    "revisions": {
+      "Qwen/Qwen2.5-Coder-1.5B-Instruct": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "torch": "2.6.0+cu124",
+    "trainable": 1089536
+  },
+  "unique_checks": 31,
+  "pooled": {
+    "training": {
+      "attempts": 144,
+      "valid": 57,
+      "passed": 4,
+      "solved": 1,
+      "distinct": 18,
+      "tokens": 10568,
+      "validation": {
+        "valid": 57,
+        "syntax": 15,
+        "format": 72
+      },
+      "distinct_passes": 1
+    },
+    "evaluation": {
+      "attempts": 150,
+      "valid": 60,
+      "passed": 10,
+      "solved": 1,
+      "distinct": 13,
+      "tokens": 13018,
+      "validation": {
+        "valid": 60,
+        "format": 67,
+        "syntax": 23
+      },
+      "distinct_passes": 2
+    }
+  },
+  "results": {
+    "frozen": {
+      "coder": {
+        "attempts": 15,
+        "valid": 7,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 7,
+        "tokens": 1198,
+        "validation": {
+          "valid": 7,
+          "format": 6,
+          "syntax": 2
+        },
+        "changed_responses": 0,
+        "new_passing_diffs": 0
+      },
+      "team": {
+        "attempts": 15,
+        "valid": 4,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 4,
+        "tokens": 1442,
+        "validation": {
+          "format": 7,
+          "valid": 4,
+          "syntax": 4
+        },
+        "changed_responses": 0,
+        "new_passing_diffs": 0
+      }
+    },
+    "test": {
+      "training": {
+        "attempts": 36,
+        "valid": 14,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 14,
+        "tokens": 2652,
+        "validation": {
+          "valid": 14,
+          "syntax": 4,
+          "format": 18
+        },
+        "compared": 7,
+        "issues_with_comparisons": 3,
+        "pass_fail_pairs": 0,
+        "adapter_delta_norm": 0.15257330864318638,
+        "within_valid_share": 0.32650862068965514,
+        "pairs": 5,
+        "mean_reward": -0.7222222222222222
+      },
+      "coder": {
+        "attempts": 15,
+        "valid": 7,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 7,
+        "tokens": 1254,
+        "validation": {
+          "valid": 7,
+          "format": 8
+        },
+        "changed_responses": 5,
+        "new_passing_diffs": 0
+      },
+      "team": {
+        "attempts": 15,
+        "valid": 5,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 5,
+        "tokens": 1389,
+        "validation": {
+          "valid": 5,
+          "format": 7,
+          "syntax": 3
+        },
+        "changed_responses": 6,
+        "new_passing_diffs": 0
+      }
+    },
+    "human": {
+      "training": {
+        "attempts": 36,
+        "valid": 14,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 14,
+        "tokens": 2622,
+        "validation": {
+          "valid": 14,
+          "syntax": 4,
+          "format": 18
+        },
+        "compared": 7,
+        "issues_with_comparisons": 3,
+        "pass_fail_pairs": 0,
+        "adapter_delta_norm": 0.15016061980454773,
+        "within_valid_share": 0.16505233142597864,
+        "pairs": 5,
+        "mean_reward": -0.6111111111111112
+      },
+      "coder": {
+        "attempts": 15,
+        "valid": 7,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 7,
+        "tokens": 1105,
+        "validation": {
+          "valid": 7,
+          "format": 6,
+          "syntax": 2
+        },
+        "changed_responses": 4,
+        "new_passing_diffs": 0
+      },
+      "team": {
+        "attempts": 15,
+        "valid": 6,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 6,
+        "tokens": 1364,
+        "validation": {
+          "valid": 6,
+          "format": 6,
+          "syntax": 3
+        },
+        "changed_responses": 5,
+        "new_passing_diffs": 0
+      }
+    },
+    "ai": {
+      "training": {
+        "attempts": 36,
+        "valid": 15,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 15,
+        "tokens": 2622,
+        "validation": {
+          "valid": 15,
+          "syntax": 3,
+          "format": 18
+        },
+        "compared": 9,
+        "issues_with_comparisons": 4,
+        "pass_fail_pairs": 0,
+        "adapter_delta_norm": 0.1497323196446027,
+        "within_valid_share": 0.3912335662536298,
+        "pairs": 6,
+        "mean_reward": -0.5833333333333334
+      },
+      "coder": {
+        "attempts": 15,
+        "valid": 7,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 7,
+        "tokens": 1267,
+        "validation": {
+          "valid": 7,
+          "format": 7,
+          "syntax": 1
+        },
+        "changed_responses": 4,
+        "new_passing_diffs": 0
+      },
+      "team": {
+        "attempts": 15,
+        "valid": 5,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 5,
+        "tokens": 1398,
+        "validation": {
+          "valid": 5,
+          "format": 6,
+          "syntax": 4
+        },
+        "changed_responses": 8,
+        "new_passing_diffs": 0
+      }
+    },
+    "combined": {
+      "training": {
+        "attempts": 36,
+        "valid": 14,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 14,
+        "tokens": 2672,
+        "validation": {
+          "valid": 14,
+          "syntax": 4,
+          "format": 18
+        },
+        "compared": 7,
+        "issues_with_comparisons": 3,
+        "pass_fail_pairs": 0,
+        "adapter_delta_norm": 0.15026416903940631,
+        "within_valid_share": 0.17303680921060202,
+        "pairs": 5,
+        "mean_reward": -0.6481481481481481
+      },
+      "coder": {
+        "attempts": 15,
+        "valid": 6,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 6,
+        "tokens": 1212,
+        "validation": {
+          "valid": 6,
+          "format": 9
+        },
+        "changed_responses": 5,
+        "new_passing_diffs": 0
+      },
+      "team": {
+        "attempts": 15,
+        "valid": 6,
+        "passed": 1,
+        "solved": 1,
+        "distinct": 6,
+        "tokens": 1389,
+        "validation": {
+          "valid": 6,
+          "format": 5,
+          "syntax": 4
+        },
+        "changed_responses": 6,
+        "new_passing_diffs": 0
+      }
+    }
+  }
+}
