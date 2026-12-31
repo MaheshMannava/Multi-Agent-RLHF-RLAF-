@@ -16,7 +16,7 @@ The first coder run reached 24/24 before training. For a follow-up I reverse ope
 
 ## Reproduction and outputs
 
-I use the environments in [the experiment guide](experiments.md). The expansion expects the original GPU cache at `runs/reviewer-pilot-01`, the issue JSON at `.local/tasks/marshmallow-1343.json` and both archived edits under `experiments/marshmallow_1343/results/json-v1-*/patch.diff`. These are local. I can repeat the protocol with regenerated data, but a new model call may produce a different edit. The committed aggregate files support checking the summary without launching GPUs. The original pilot command uses `training/modal_features.py::main` now that the module has two entry points.
+I use the environments in [the experiment guide](experiments.md). The expansion expects the original GPU cache at `runs/reviewer-pilot-01`, the issue JSON at `.local/tasks/marshmallow-1343.json` and the two `patch.diff` files under `experiments/marshmallow_1343/results/json-v1-single-02` and `json-v1-multi-01`. These are local. I can repeat the protocol with regenerated data, but a new model call may produce a different edit. The committed aggregate files support checking the summary without launching GPUs. The original pilot command uses `training/modal_features.py::main` now that the module has two entry points.
 
 ```sh
 PYTHONPATH=training python3 -B -m modal run training/modal_features.py::expand --output runs/expanded01
@@ -25,7 +25,7 @@ PYTHONPATH=training python3 -B -m modal run training/modal_features.py::expand -
 .venv/bin/python -m training.compare runs/expanded01
 python3 -B -m modal run training/modal_coder.py --output runs/coder01
 python3 -B -m modal run training/modal_coder.py --output runs/coder02 --hard
-.venv/bin/python -m training.extension_report runs/expanded01/comparison.json runs/coder02/result.json reports/extension
+.venv/bin/python -m training.extension_report runs/expanded01/comparison.json runs/coder02/result.json runs/extension-replay
 ```
 
 The Modal commands use paid compute. Choose fresh directories for repeats. I save raw choices, agent text and adapters locally. The published coder confusion matrices use expected operators as rows and selected operators as columns in the stored action order.
@@ -47,6 +47,6 @@ The first coder task saturated at 24/24 in every configuration. In the harder fo
 To export the initial ceiling check alongside the harder task, run the following from the repository root after generating the comparison.
 
 ```sh
-.venv/bin/python -c 'from training.extension_report import check; import json; from pathlib import Path; Path("reports/extension/ceiling.json").write_text(json.dumps(check(json.loads(Path("runs/coder01/result.json").read_text())), indent=2)+"\n")'
-.venv/bin/python -m training.plot_training reports/extension/reviewer.json reports/extension/learning.png
+.venv/bin/python -c 'from training.extension_report import check; import json; from pathlib import Path; Path("runs/extension-replay/ceiling.json").write_text(json.dumps(check(json.loads(Path("runs/coder01/result.json").read_text())), indent=2)+"\n")'
+.venv/bin/python -m training.plot_training runs/extension-replay/reviewer.json runs/extension-replay/learning.png
 ```

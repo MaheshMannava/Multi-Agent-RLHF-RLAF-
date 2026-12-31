@@ -4,13 +4,13 @@ This research examines how human and AI feedback affect the ability of coding ag
 
 I compare reinforcement learning from human feedback (RLHF), AI feedback (RLAF), and a combination of both. I evaluate patch selection and code generation separately and use issues from [SWE-bench Lite](https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite) to test the four-agent workflow.
 
-[Repository repair](#repository-repair) · [Reviewer training](#reviewer-training) · [Judge bias](#judge-bias) · [Coder training](#coder-training) · [Reproduction](#reproduction)
+[Repository repair](#repository-repair) · [Reviewer training](#reviewer-training) · [Judge bias](#judge-bias) · [Coder training](#coder-training) · [Repository PPO](#did-ppo-help-the-coder-fix-repository-bugs) · [Reproduction](#reproduction)
 
 ![Reviewer agreement on HelpSteer3 and correct Python operator choices before and after PPO](reports/extension/comparison.png)
 
 **What changed with training?** On 164 Python prompts, the reviewer trained with combined feedback agreed with people 74.4% of the time, compared with 54.6% for the frozen model and 75.6% for supervised learning. On a separate coding task, the coder corrected two of its three mistakes when working alone. With the other roles present, it made exactly the same choices before and after training.
 
-I trained the reviewer on preferences and the coder on test outcomes. Whether the learned preferences improve repository repair remains an open question.
+I first trained the reviewer on preferences and the synthetic coder on test outcomes. In the [repository pilot](reports/repository-ppo/README.md), I also trained the coder with a human preference model, an AI judge and combined feedback. All four policies matched the frozen baseline at 1/15 passing edits per workflow.
 
 ## Repository repair
 
@@ -157,7 +157,7 @@ I swapped the answers and asked each judge again. If it prefers the same answer,
 
 I gave the reviewer the original issue and the two diffs from #1343, keeping the test results hidden. The frozen reviewer chose the failing patch. The human-only PPO reviewer picked the passing patch in three of five runs. AI-only PPO, combined PPO, supervised learning and the pairwise reward model each picked it in all five.
 
-That is **one bug evaluated across five seeds**. I need more independent patch pairs before I can trust this score as a training reward for the coder.
+That is **one bug evaluated across five seeds**. The later [blinded comparison](docs/bench-ranking.md) found only three issues with both passing and failing alternatives. Transfer remains uncertain.
 
 [Judge audit and patch scores](reports/extension/reviewer.json) · [Comparison code](training/compare.py)
 
@@ -195,19 +195,19 @@ I trained on coder-only prompts. For the four-role evaluation I reused the same 
 | PPO | 108 optimizer steps, clip 0.2, categorical KL weight 0.05 |
 | Evaluation | Greedy operator choice, seed 19 |
 
-The repeated templates, single seed and six permitted choices limit what I can infer about open-ended coding. I used test rewards here. The learned preference model has yet to guide a coder update.
+The repeated templates, single seed and six permitted choices limit what I can infer about open-ended coding. I used test rewards here. The later repository experiment also tested the learned preference model.
 
 [Training code](training/modal_coder.py) · [Initial task](reports/extension/ceiling.json) · [Harder task and confusion matrices](reports/extension/coder.json)
 
 </details>
 
-## Next experiment
+## From synthetic tasks to repository patches
 
-I’ll generate multiple candidate patches per issue, hide the test results and compare the frozen reviewer, supervised classifier and PPO reviewers on the same candidates. Then I’ll run the chosen patches against the regression tests. My primary measure will be **how often each reviewer selects a passing patch when one is available**. I’ll also report how often the coder generated any passing patch at all. That separates failures in generation from failures in selection.
+I generated multiple candidate patches per issue, hid the test results and compared the frozen reviewer, supervised classifier and PPO reviewers on the same candidates. I tested all valid candidates to measure **how often each reviewer selects a passing patch when one is available**. I also measured how often the coder generated any passing patch at all. That separates failures in generation from failures in selection.
 
 ## Progress update · 28 December 2026
 
-I completed the patch selection experiment described above. I then used the learned reward model to train the coder on repository edits for the first time.
+I completed the patch selection experiment on 17 development issues. I then used the learned reward model to train the coder on repository edits for the first time.
 
 ### Could the reviewer pick a passing patch?
 
@@ -268,7 +268,7 @@ The figures, aggregate metrics and [repair ledger](reports/repair.csv) are in th
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
-shasum -a 256 -c reports/extension/checksums.sha256
+shasum -a 256 -c reports/extension/checksums.sha256 reports/repository-checksums.sha256
 ```
 
 | To explore | Start here |
@@ -278,4 +278,4 @@ shasum -a 256 -c reports/extension/checksums.sha256
 | Training and evaluation settings | [Follow-up protocol](docs/extension.md) · [Modal feature extraction](training/modal_features.py) |
 | Figures, metrics and outstanding work | [Research record](reports/README.md) · [Project status](PROJECT_STATUS.md) |
 
-I keep raw traces, per-example decisions, model caches and weights outside Git. Repeating the GPU experiments requires the public datasets, fresh model runs and paid compute. The expansion also uses locally archived patches. The local repair evaluator executes tests on the host in a temporary checkout. Use an isolated environment for untrusted patches.
+The [original pilot](experiments/marshmallow_1343/results/free-flint-05/) includes a compact public example. I keep subsequent raw traces, per-example decisions, model caches and weights outside Git. Repeating the GPU experiments requires the public datasets, fresh model runs and paid compute. The expansion also uses locally archived patches. The local repair evaluator executes tests on the host in a temporary checkout. Use an isolated environment for untrusted patches.

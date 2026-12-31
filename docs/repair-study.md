@@ -10,7 +10,7 @@ Primary selection outcome is the fraction of issues where the reviewer selects a
 
 ## Generation checkpoint
 
-The numbered-line run produced 40 parseable patches from 102 proposals, including one duplicate. Syntax errors accounted for 48 rejections. I prepared a separate literal-edit prompt but did not run it. The current validator supports numbered edits only. See [generation counts](../reports/repair-generation.json). No test or ranking outcome is implied by a valid edit.
+The numbered-line run produced 40 parseable patches from 102 proposals, including one duplicate. Syntax errors accounted for 48 rejections. I prepared a separate literal-edit prompt but did not run it. The current validator supports numbered edits only. See [generation counts](../reports/repair-generation.json). Validity measures format and syntax only. The [completed evaluation](#observed-results-on-28-december-2026) used the numbered edits.
 
 ## Evaluation environment
 
@@ -38,8 +38,8 @@ For blinded ranking, prepare the [expanded reviewer weights](extension.md#reprod
 python3 -B -m modal run bench/evaluate.py --version clean
 python3 -B -m bench.rank runs/repair01 --trained runs/expanded01
 python3 -B -m modal run bench/evaluate.py --version clean --candidates
-.venv/bin/python -B -m bench.report runs/repair01 reports/repair-replay
-.venv/bin/python -B -m bench.plot reports/repair-replay
+.venv/bin/python -B -m bench.report runs/repair01 runs/repair-replay
+.venv/bin/python -B -m bench.plot runs/repair-replay
 ```
 
 ## Observed results on 28 December 2026

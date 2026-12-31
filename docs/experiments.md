@@ -25,7 +25,7 @@ git -C .local/marshmallow-1359-checkout checkout --detach b40a0f4e33823e6d0f341f
 
 Create a compatible task Python environment separately, then pass `--file src/marshmallow/fields.py` and `--test-target tests/test_fields.py` to the workflow. The reference patch used in setup validation is available from the dataset but must not be included in agent prompts.
 
-The earlier `recursive/flint-v1.0:free` model is no longer served. Check current free-model availability before running. Use the same explicit model ID in both runs. Free models can have rate limits and availability changes.
+The model IDs below are historical. Check current free-model availability before running. Use the same explicit model ID in both runs. Free models can have rate limits and availability changes.
 
 ## Run the workflows
 
@@ -56,7 +56,7 @@ Use `--patch-format edits-json` to request exact old/new text replacements. The 
 
 Pass `--repair-once` to either workflow to let the coder make one additional patch when the first patch is invalid, does not apply, or fails tests. The original patch and evaluation remain in `patch.initial.diff` and `evaluation/`, with the second evaluation in `evaluation-retry/`. The reviewer sees the final evaluation. Apply the same repair setting to both workflows when comparing them.
 
-For the previously saved pilot, `reports/legacy-single/run.json` was derived from the tracked proposal and evaluation. Its recorded duration is model time alone, unlike the end-to-end duration for new runs. Recreate it with `python -m swe_pilot.import_legacy --source experiments/marshmallow_1343/results/free-flint-05 --output <new-directory>` using `PYTHONPATH=src`. Do not compare its duration or outcome directly with a run using a different model.
+For the previously saved pilot, a local `run.json` was derived from the tracked proposal and evaluation. Its recorded duration is model time alone, unlike the end-to-end duration for new runs. Recreate it with `python -m swe_pilot.import_legacy --source experiments/marshmallow_1343/results/free-flint-05 --output runs/legacy-single` using `PYTHONPATH=src`. Do not compare its duration or outcome directly with a run using a different model.
 
 The chart shows individual runs, not a reliable accuracy estimate. Compare only runs with matching tasks, model and input context; the single and multi workflows necessarily use different numbers of calls and input tokens. A larger task set and repeated runs are needed for a meaningful comparison. End-to-end time includes the model calls and evaluation, and for the multi workflow includes the reviewer call.
 
@@ -113,17 +113,17 @@ I use a one-step decision to isolate the feedback source. Given a Python convers
 
 ### Reproduce
 
-Start at the repository root with the two prepared local JSONL files. The Modal client is pinned in `training/requirements-modal.txt`. Use a separate client environment if needed. The remote image packages are defined in `training/modal_features.py`. The first command starts a billed GPU job and requires a fresh output directory. The remaining commands run locally and reuse the saved features.
+Start at the repository root with the two prepared local JSONL files. The expansion expects the pilot at `runs/reviewer-pilot-01`. On a fresh checkout intended for expansion, use that name throughout in place of `runs/reviewer-replication`. The Modal client is pinned in `training/requirements-modal.txt`. Use a separate client environment if needed. The remote image packages are defined in `training/modal_features.py`. The first command starts a billed GPU job and requires a fresh output directory. The remaining commands run locally and reuse the saved features.
 
 ```sh
 PYTHONPATH=training python3 -B -m modal run training/modal_features.py::main --output runs/reviewer-replication
 .venv/bin/python -B -m training.reviewer_ppo runs/reviewer-replication runs/reviewer-replication/ppo
 .venv/bin/python -B -m training.check_reviewer runs/reviewer-replication runs/reviewer-replication/ppo
-.venv/bin/python -B -m training.plot_reviewer runs/reviewer-replication/ppo/metrics.json reports/reviewer-replication.png
-.venv/bin/python -B -m training.plot_training runs/reviewer-replication/ppo/metrics.json reports/reviewer-replication-training.png
+.venv/bin/python -B -m training.plot_reviewer runs/reviewer-replication/ppo/metrics.json runs/reviewer-replication/validation.png
+.venv/bin/python -B -m training.plot_training runs/reviewer-replication/ppo/metrics.json runs/reviewer-replication/training.png
 ```
 
-The ignored run directory holds the manifest, model revisions, cached features, decisions and policy weights. Only aggregate metrics and figures belong in reports. Human preferences come from the dataset. None of these labels are human reviews of our own agents. This pilot uses direct preference rewards. Reward modelling and PPO for a generative coding policy remain separate experiments.
+The ignored run directory holds the manifest, model revisions, cached features, decisions and policy weights. Only aggregate metrics and figures belong in reports. Human preferences come from the dataset. None of these labels are human reviews of our own agents. This pilot uses direct preference rewards. The [reward model and synthetic coder](extension.md) and [repository coder](repository-ppo.md) were trained in subsequent experiments.
 
 ## Repository coder PPO
 

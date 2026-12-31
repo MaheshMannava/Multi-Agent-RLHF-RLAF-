@@ -31,4 +31,4 @@ I export the repair ledger with `python -m training.archive` on the original che
 
 ![Feedback comparison and synthetic operator accuracy](extension/comparison.png)
 
-I keep seed-level reviewer summaries, coder optimization histories and confusion matrices here. Verify these artifacts from the repository root with `shasum -a 256 -c reports/extension/checksums.sha256`. The earlier pilot manifest additionally fingerprints the two local HelpSteer3 inputs.
+I keep seed-level reviewer summaries, coder optimization histories and confusion matrices here. Verify these artifacts from the repository root with `shasum -a 256 -c reports/extension/checksums.sha256`. The [pilot manifest](pilot.sha256) includes two private HelpSteer3 inputs. In a clean checkout verify just the public artifacts with `grep "  reports/" reports/pilot.sha256 | shasum -a 256 -c -`.

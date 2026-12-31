@@ -1,5 +1,11 @@
 # Project status
 
+## Training signal follow-up · 31 December 2026
+
+I checked all 11 original Markdown files, verified the three checksum manifests, replayed both repository reports and checked 30 cached reviewer policies. All 44 original unit tests passed. The original repository PPO run had 72 format rejections, including 46 responses that reached the 128-token cap.
+
+The follow-up targets the same 12 training issues with eight frozen coder samples per issue, a prefilled Python fence and a 512-token limit. This is a generation and test-coverage experiment before further PPO training. Results are pending. The original five evaluation issues are excluded from generation.
+
 ## Repository coder PPO completed on 28 December 2026
 
 I trained four Qwen2.5-Coder-1.5B-Instruct LoRA adapters on real, manually localized repository edits using clipped PPO on a Modal A100. The rewards were targeted tests, a HelpSteer3 human-preference proxy, a frozen AI judge and their equal-weight average. The coder alone received updates. All four trained policies and the frozen baseline passed 1/15 attempts on 1/5 reserved issues in each workflow. All passes were on pvlib 1154. None of the adapters added a passing diff. The 12 training and five evaluation issues were disjoint within this pilot but previously seen in the development study. The benchmark test split is untouched.
@@ -60,7 +66,7 @@ I trained a small decision layer on top of a frozen Qwen2.5-Coder-1.5B-Instruct 
 - The first Nemotron runs on issue 1359 both produced invalid patches. The single-agent run took 17.4 seconds and 15,669 tokens; the four-agent run took 74.7 seconds and 69,305 tokens. The traces are in `experiments/marshmallow_1359/results/`. Together with the first issue, these runs are shown in `reports/two-issue-summary.png`.
 - `runs/offline-smoke-01` checks the four-agent pipeline using fixed responses and the earlier saved patch. The local evaluation passed. This is a simulated wiring check.
 
-All test results above are from local development runs. The current setup differs from the official SWE-bench evaluation, and the samples are too small for a general performance comparison.
+The early pilots used local development tests. The later repository studies used isolated Modal CPU checks. The current setup differs from the official SWE-bench evaluation, and the samples are too small for a general performance comparison.
 
 ## Current implementation
 
@@ -91,4 +97,4 @@ Commands and setup details are in `docs/experiments.md` and `docs/local-pipeline
 
 ## Project practices
 
-Keep this file and the experiment guide up to date as the work changes. Keep `.env`, API keys, local environments, and private run data out of Git. My professor can see the remote, so get my approval before pushing. The public record is indexed in `reports/README.md`. Raw trace paths refer to my local checkout.
+Keep this file and the experiment guide up to date as the work changes. Keep `.env`, API keys, local environments, and private run data out of Git. My professor can see the remote, so get my approval before pushing. See the [public record](reports/README.md). Raw trace paths refer to my local checkout.

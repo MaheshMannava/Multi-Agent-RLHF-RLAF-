@@ -9,3 +9,6 @@ logs/
 *.egg-info/
 experiments/*/results/*
 experiments/*/preferences/
+
+# Local chart import from the original pilot
+/reports/legacy-single/

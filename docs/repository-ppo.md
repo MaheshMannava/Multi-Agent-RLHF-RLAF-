@@ -53,7 +53,7 @@ Sample three responses per reserved issue using seed 901, with and without the f
 
 ## Interrupted preparation run
 
-The first launch stopped on repeated JUnit IDs in the first training batch, before any gradient update or evaluation scoring. Its unscored baseline was discarded. The evaluator now treats repeated IDs as errors, excludes controls with errors and prevents passes on any error. I also widened the pvlib 1854 window from 223–224 to 223–228 to include a complete multiline string. The new run starts from scratch.
+The first launch stopped on repeated JUnit IDs in the first training batch, before any gradient update or evaluation scoring. Its unscored baseline was discarded. The evaluator now treats repeated IDs as errors, excludes controls with errors and prevents passes on any error. I also widened the pvlib 1854 window from 223–224 to 223–228 to include a complete multiline string. The completed run restarted from scratch.
 
 ## Reproduce and audit
 
@@ -64,12 +64,12 @@ From the repository root, the first command checks local inputs. The second star
 ```sh
 python3 -B -m training.run_repair runs/repo-replication --prepare-only
 python3 -B -m training.run_repair runs/repo-replication
-python3 -B -m training.repair_report runs/repo-replication reports/repo-replication
-python3 -B -m training.repair_plots reports/repo-replication
+python3 -B -m training.repair_report runs/repo-replication runs/repo-replication-aggregates
+python3 -B -m training.repair_plots runs/repo-replication-aggregates
 PYTHONPATH=src python3 -B -m unittest discover -s tests
 ```
 
-The run folder contains the manifest, frozen notes, candidate text, per-token IDs, comparison margins, selected-file test records, optimizer diagnostics and final LoRA tensors. Keep these private. Reusing the same command after an interruption reuses saved conditions and test records when the manifest matches. An unfinished condition restarts at initialization. The code rejects a stale in-memory policy if Modal replaces its container. No tool executes generated Python on the host. Each new valid diff goes to a fresh network-isolated CPU container running pytest as an unprivileged user.
+The run folder contains the manifest, frozen notes, candidate text, per-token IDs, comparison margins, selected-file test records, optimizer diagnostics and final LoRA tensors. Keep these private. Reusing the same command after an interruption reuses saved conditions and test records when the manifest matches. An unfinished condition restarts at initialization. The code rejects a stale in-memory policy if Modal replaces its container. This PPO runner never executes generated Python on the host. Each new valid diff goes to a fresh network-isolated CPU container running pytest as an unprivileged user.
 
 ## Reading the outputs
 

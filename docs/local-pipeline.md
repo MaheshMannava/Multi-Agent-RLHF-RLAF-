@@ -4,7 +4,7 @@
 
 We use one development issue, `marshmallow-code__marshmallow-1343`. The dataset identifies the issue, the repository and its starting commit. The controller assembles a prompt from the issue and explicitly selected source files. It records a patch proposal. The evaluator applies the candidate to a fresh temporary copy and adds the benchmark regression test only after the candidate is prepared. It runs the test file locally and records the result.
 
-The current controller is a **single-request baseline**: it does not search the repository autonomously, run tools, retry, or coordinate multiple agents. The source file is selected manually. The simulation uses a hand-written patch that only adds a comment. It deliberately does not fix the issue. No model or API is involved in the simulated run. The reference patch comes from the dataset, not a model.
+The original controller implements a **single-request baseline**. It does not search the repository autonomously, run tools, retry, or coordinate multiple agents. The source file is selected manually. The simulation uses a hand-written patch that only adds a comment. It deliberately does not fix the issue. No model or API is involved in the simulated run. The reference patch comes from the dataset, not a model.
 
 Local test execution is not a security sandbox. Run only code and patches you trust. macOS and Python 3.9 differ from the benchmark's original environment, so this is a local adapted evaluation, not an official SWE-bench score.
 
@@ -15,7 +15,7 @@ Local test execution is not a security sandbox. Run only code and patches you tr
 - With the benchmark's reference patch and the same tests: 25 pass.
 - The evaluator rejects an incorrect commit, a dirty working tree, and a candidate outside `src/`.
 - A single-request free-model attempt (`runs/free-flint-05`) produced a patch that Git applied; 25 tests passed locally. Its raw output includes extra text after the patch, which Git ignored; inspect `applied.diff` for what was actually applied. An earlier attempt produced a corrupt patch. These are development runs, not an official benchmark score.
-- These results predate the four-role workflow. See `PROJECT_STATUS.md` for the current experiment and training status.
+- These results predate the four-role workflow. See [project status](../PROJECT_STATUS.md) for the current experiment and training status.
 
 ## Show the dataset and prior results
 
@@ -70,6 +70,6 @@ The second command returns exit code 1 because the intentionally incomplete patc
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
 ```
 
-## Later: an actual model call
+## Repeating the original model call
 
 The controller accepts `--model <OpenRouter model ID>` instead of `--mock-patch` and reads `OPENROUTER_API_KEY` from the environment. It only accepts explicit model IDs ending in `:free`, reflecting the zero-spend requirement. Verify the model is still listed as free and available on OpenRouter before running. Do not commit credentials. The model response must be inspected before executing its patch locally.

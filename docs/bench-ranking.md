@@ -2,7 +2,7 @@
 
 I pool the single-request and four-role candidates for each issue. The generation step has already rejected malformed edits. I keep nonempty diffs without looking at test results. I count byte-identical diffs once per issue and keep the smallest candidate ID as their representative. Candidate IDs carry workflow information, so I use a hash of the patch text for ordering and tie-breaking. A selection credits the patch, regardless of which workflow produced it.
 
-Only the issue description and the two diffs enter each model prompt. The GPU receives those fields and an opaque comparison digest. I keep generator records, reference fixes, tests and all outcome information out of the prompts. The ranker reads only the instance ID and problem statement from each benchmark row. It does not load the evaluator results.
+Only the issue description and the two diffs enter each model prompt. The GPU receives those fields and an opaque comparison digest. I keep generator records, reference fixes, tests and all outcome information out of the prompts. The ranker loads the local task file and extracts only the instance ID and problem statement from each benchmark row. It does not load the evaluator results.
 
 ## How I rank a set
 
@@ -13,7 +13,7 @@ Only the issue description and the two diffs enter each model prompt. The GPU re
 
 ## Run
 
-From the repository root I use a Python environment containing Modal and NumPy. The command requires the local expansion weights and the prepared issue and candidate files. The first call uses a paid Modal A100. An exact comparison-set cache allows local replay. Use fresh output paths for independent runs.
+From the repository root I use a Python environment containing Modal and NumPy. The command requires the local expansion weights and the prepared issue and candidate files. The first call uses a paid Modal A100. The command creates both ranking files exclusively. For offline replay, copy `tasks.json`, `candidates.json` and `rank-features.json.gz` from the saved run into a fresh directory under `runs/`, then use that directory in place of `runs/repair01`. An absent cache triggers paid compute.
 
 ```sh
 python3 -B -m bench.rank runs/repair01 --trained runs/expanded01
