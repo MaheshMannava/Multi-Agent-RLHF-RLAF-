@@ -25,6 +25,10 @@ The [runner](../training/multiseed.py) reindents the block and rejects incomplet
 
 The CPU worker checks each distinct issue and patch once per matching test configuration. The Marshmallow 1343 task includes the [field binding check](edge-checks.md) in the required set. The earlier pvlib 1154 case stays outside this experiment. Infrastructure exclusions abort the batch. An unrelated existing failure may remain when the required set passes.
 
+### Replay of the duplication rule
+
+I applied the same structural rule to the earlier 96 saved frozen generations without new model calls. It would reject 11 attempts representing eight distinct patches, including both of the targeted passes. That leaves 45 distinct valid patches, 93 pairs and no positive examples. This is a [retrospective diagnostic](../reports/gate-replay.json) of a rule developed after seeing those examples. It shows that filtering can remove useful signals as well as repeated code. The original study scores remain unchanged. Run `python3 -B -m training.replay_gate runs/signal02` to reproduce the counts.
+
 ## Optimization and evaluation
 
 - Qwen2.5-Coder-1.5B-Instruct runs on Modal A100 workers using rank-8 query and value LoRA adapters with alpha 16 and no dropout. Seeds 19, 43 and 71 control adapter initialization and sampling. The generation seed is 100 times the training seed plus the zero-based batch index.
@@ -41,3 +45,12 @@ python3 -B -m training.multiseed_report runs/multiseed-replication
 ```
 
 Keep prompts, generation logs, individual scores and adapters under ignored `runs/`. The audit verifies split membership, source fingerprints, decoded edits, cached test outcomes, rewards, diagnostics, adapter changes and paired evaluation prompts. It does not rerun model inference. Wall time and token counts cannot establish a billing amount.
+
+## Paired comparison
+
+The primary comparison averages issue coverage across the three final policies and subtracts frozen coverage on the same issues. I also report passing attempts per draw. For both metrics I average seed differences within each issue first, then resample ten issue indices with replacement 10,000 times using NumPy seed 582. The percentile interval describes variation across the observed development issues with fitted policies fixed. It omits uncertainty about other training data, seeds and test suites. When differences are constant, the interval collapses and cannot establish equivalence.
+
+```sh
+python3 -B -m training.paired_eval runs/multiseed-replication/summary.json
+.venv/bin/python -B -m training.multiseed_plot runs/multiseed-replication/summary.json runs/multiseed-replication/results.png
+```

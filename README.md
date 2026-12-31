@@ -205,7 +205,7 @@ The repeated templates, single seed and six permitted choices limit what I can i
 
 I generated multiple candidate patches per issue, hid the test results and compared the frozen reviewer, supervised classifier and PPO reviewers on the same candidates. I tested all valid candidates to measure **how often each reviewer selects a passing patch when one is available**. I also measured how often the coder generated any passing patch at all. That separates failures in generation from failures in selection.
 
-## Progress update · 28 December 2026
+## Repository training and patch selection
 
 I completed the patch selection experiment on 17 development issues. I then used the learned reward model to train the coder on repository edits for the first time.
 
@@ -235,7 +235,7 @@ I reserved five other development issues for evaluation and sampled three edits 
 
 ![Repository PPO training rewards, policy loss, KL divergence and clipping](reports/repository-ppo/training.png)
 
-Only 57 of 144 training attempts yielded valid edits. None of the 21 preference comparisons included both a passing and a failing patch. My next step is to improve edit validity and collect more distinct alternatives on the training issues before repeating PPO with multiple seeds and fresh evaluation issues.
+Only 57 of 144 training attempts yielded valid edits. None of the 21 preference comparisons included both a passing and a failing patch. I therefore tested whether more samples and stricter checks could improve the feedback used for training.
 
 [Full results and four figures](reports/repository-ppo/README.md) · [Training diagram and protocol](docs/repository-ppo.md) · [PPO implementation](training/repair_gpu.py) · [Reward functions](training/repair_policy.py) · [Training data](reports/repository-ppo/training.csv) · [Evaluation counts](reports/repository-ppo/validation.csv)
 
@@ -259,6 +259,14 @@ cp reports/repository-ppo/{training.csv,validation.csv,summary.json} runs/figure
 ```
 
 </details>
+
+## How reliable are the rewards?
+
+The [additional regression tests](docs/edge-checks.md) exposed problems in all three distinct passing edits from the original PPO study. Both reference fixes passed. In a [separate frozen sampling experiment](docs/signal.md), 68 of 96 attempts were valid. Only two issues supplied a passing and a failing option, producing seven mixed pairs among 109 comparisons.
+
+After balancing the presentation order, the AI judge favored the passing edit in 7/7 mixed pairs and the human preference model in 6/7. The AI judge chose the same patch in both orders on just 4/7. The [human calibration procedure](docs/calibration.md) awaits direct patch reviews.
+
+Both passing edits contained repeated code. Replaying the [stricter rule](reports/gate-replay.json) would exclude all eight flagged diffs, including those two passes. This narrows the acceptable output and can also remove the only positive examples.
 
 ## Reproduction
 

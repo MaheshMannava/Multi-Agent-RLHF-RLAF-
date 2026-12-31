@@ -31,3 +31,19 @@ class MultiSeedTests(unittest.TestCase):
         for extra,fresh in [({"a"},{"c"}),({"b"},{"b"}),({"b"},{"a"}),(set(),{"c"})]:
             with self.assertRaises(ValueError):
                 disjoint({"a"},extra,fresh)
+
+
+class PairedTests(unittest.TestCase):
+    def test_issue_pairing(self):
+        from training.paired_eval import compare
+        def arm(a,b):
+            return dict(by_issue=dict(b=dict(attempts=2,passed=b),a=dict(attempts=2,passed=a)))
+        summary = dict(evaluation_ids=["a","b"],seeds=[19,43],samples=2,
+                       evaluation={0:arm(1,0),19:arm(2,1),43:arm(0,1)})
+        result = compare(summary)
+        self.assertEqual(result["issue_coverage"]["change"],.25)
+        self.assertEqual(result["issue_coverage"]["change_by_seed"],[.5,0])
+        self.assertEqual(result["attempt_rate"]["change"],.25)
+        del summary["evaluation"][43]["by_issue"]["a"]
+        with self.assertRaises(ValueError):
+            compare(summary)

@@ -1,0 +1,35 @@
+{
+  "original": {
+    "attempts": 96,
+    "valid": 68,
+    "distinct": 53,
+    "passed": 2,
+    "distinct_passes": 2,
+    "solved": 2,
+    "pairs": 109,
+    "mixed_pairs": 7,
+    "mixed_issues": 2
+  },
+  "screened": {
+    "attempts": 96,
+    "valid": 57,
+    "distinct": 45,
+    "passed": 0,
+    "distinct_passes": 0,
+    "solved": 0,
+    "pairs": 93,
+    "mixed_pairs": 0,
+    "mixed_issues": 0
+  },
+  "flagged": {
+    "attempts": 11,
+    "valid": 11,
+    "distinct": 8,
+    "passed": 2,
+    "distinct_passes": 2,
+    "solved": 2,
+    "pairs": 12,
+    "mixed_pairs": 6,
+    "mixed_issues": 2
+  }
+}
