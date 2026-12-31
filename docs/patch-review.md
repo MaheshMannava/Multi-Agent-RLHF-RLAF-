@@ -28,6 +28,8 @@ Validation rebuilds the packet and checks its digest, comparison IDs, unique res
 
 Report strict A/B preferences, ties, abstentions and unreviewed pairs separately. A tie or abstention supplies no winning patch. Repeated comparisons sharing the same issue or patch are correlated. Report issue coverage alongside counts.
 
+After verifying the responses, follow the [issue-held-out calibration guide](calibration.md).
+
 ## Offline checks
 
 ```sh

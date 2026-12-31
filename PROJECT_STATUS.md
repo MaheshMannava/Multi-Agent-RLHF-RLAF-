@@ -1,5 +1,11 @@
 # Project status
 
+## Expanding execution-reward PPO
+
+Three independent seeds are running with eight samples per training issue. New development issues outside Lite are being checked separately for training and evaluation. Repeated methods and exception handlers now block rewards, and Marshmallow 1343 requires the additional field-binding check. Results are pending.
+
+The [human calibration analysis](docs/calibration.md) matched all 109 blinded pairs across 11 issues. There are zero submitted ratings. Human review is deferred. No calibrated rewards enter this run.
+
 ## Training signal follow-up · 31 December 2026
 
 I checked all 11 original Markdown files, verified the three checksum manifests, replayed both repository reports and checked 30 cached reviewer policies. All 44 original unit tests passed. The original repository PPO run had 72 format rejections, including 46 responses that reached the 128-token cap.
