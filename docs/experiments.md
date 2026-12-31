@@ -2,6 +2,8 @@
 
 Start with [repository coder PPO](repository-ppo.md) for training, [the 17-issue study](repair-study.md) for patch generation and [blinded ranking](bench-ranking.md) for selection. The commands below describe the earlier local workflow and the reviewer pilot.
 
+The [supplemental tests](edge-checks.md) check three historical passes against additional cases. The [human review workflow](patch-review.md) records direct judgments separately from test results and proxy rewards.
+
 ## Original local workflow
 
 The experiment compares a single model request with four sequential roles: coordinator, investigator, coder, and reviewer. Both receive the same manually selected or automatically retrieved source files. `--discover` uses the issue text and traceback filenames to rank Python files under `src/`, without reading benchmark reference patches. The reviewer sees the actual evaluator output after the patch is generated. The reviewer records a review but does not revise the patch. Retrieval is deterministic and shared between workflows; the investigator does not control a search tool.

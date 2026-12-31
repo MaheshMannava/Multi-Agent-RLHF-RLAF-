@@ -28,6 +28,8 @@ Across all ten policy–workflow combinations, 60 of 150 attempts produced parse
 
 Both passing pvlib edits still evaluate a division by zero before selecting a fallback. One also duplicates the end of the function and introduces an early return. Passing the selected test file does not show that all numerical edge cases are handled. The training pass on Marshmallow 1343 removed a value assignment still used later, another reason to assess regressions outside the targeted file. These concerns come from reading the diffs. I did not run additional suites.
 
+**Follow-up on 31 December.** All three distinct passes failed [supplemental tests](../../docs/edge-checks.md) for ordinary field validation or strict zero-input arithmetic. The original scores below remain unchanged.
+
 ## What the training signals contained
 
 | PPO reward | Valid / 36 | Attempts compared | Preference pairs | Test passes | Advantage variation within valid edits |

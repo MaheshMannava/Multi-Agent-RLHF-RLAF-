@@ -1,0 +1,55 @@
+{
+  "marshmallow-code__marshmallow-1343": {
+    "base": {
+      "original_required_passed": 24,
+      "original_required_total": 25,
+      "supplemental": "pass",
+      "other_failures": 0,
+      "skipped": 0
+    },
+    "reference": {
+      "original_required_passed": 25,
+      "original_required_total": 25,
+      "supplemental": "pass",
+      "other_failures": 0,
+      "skipped": 0
+    },
+    "training": {
+      "original_required_passed": 25,
+      "original_required_total": 25,
+      "supplemental": "failure",
+      "other_failures": 0,
+      "skipped": 0
+    }
+  },
+  "pvlib__pvlib-python-1154": {
+    "base": {
+      "original_required_passed": 86,
+      "original_required_total": 87,
+      "supplemental": "failure",
+      "other_failures": 0,
+      "skipped": 10
+    },
+    "reference": {
+      "original_required_passed": 87,
+      "original_required_total": 87,
+      "supplemental": "pass",
+      "other_failures": 0,
+      "skipped": 10
+    },
+    "coder": {
+      "original_required_passed": 87,
+      "original_required_total": 87,
+      "supplemental": "failure",
+      "other_failures": 1,
+      "skipped": 10
+    },
+    "team": {
+      "original_required_passed": 87,
+      "original_required_total": 87,
+      "supplemental": "failure",
+      "other_failures": 0,
+      "skipped": 10
+    }
+  }
+}

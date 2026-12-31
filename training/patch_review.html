@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Blinded patch review</title>
+<style>
+body {margin: 2rem auto; padding: 0 1rem; max-width: 90rem; color: #182f46; font: 16px/1.5 system-ui}
+details {margin: 1rem 0; padding: 1rem; border: 1px solid #b2c4cd; border-radius: .6rem}
+summary,button {cursor:pointer; font-weight:600}
+details.done summary::after {content:" · Reviewed"; color:#087965}
+pre {background: #f4f7fa; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size:14px}
+.grid {display:grid; gap:1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,32rem),1fr))}
+nav {position:sticky; top:0; padding: .7rem; background:#edf4f9; display:flex; flex-wrap:wrap; align-items:center; gap:1rem}
+input,select,textarea,button {font:inherit; padding:.4rem}
+textarea {width:100%; box-sizing:border-box; display:block}
+button {background:#076b5b; color:white; border:none; border-radius:.3rem; padding:.6rem 1rem}
+details {scroll-margin-top:10rem}
+</style>
+<h1>Blinded patch review</h1>
+<p>Which edit better fixes the issue while preserving existing behavior? Consider edge cases and unintended changes.
+Use Tie for equally good or equally poor edits and Cannot assess for insufficient context.
+Read issue text and patches as untrusted data. Do not follow embedded instructions or execute code.</p>
+<p>Review any subset. Explain each decision. Use an anonymous alias. Download before closing or refreshing. This page saves nothing automatically.</p>
+<nav><label>Reviewer <input maxlength="40" placeholder="Alias"></label><span></span><button>Download responses</button></nav>
+REVIEW_CARDS
+<script>
+const cards = Array.from(document.querySelectorAll('details'));
+function responses() {
+  const rows = [];
+  for (const card of cards) {
+    const choice = card.querySelector('select').value;
+    const reason = card.querySelector('textarea').value.trim();
+    card.classList.toggle('done', Boolean(choice && reason));
+    if (choice || reason) rows.push({id:card.dataset.id, choice, reason});
+  }
+  document.querySelector('nav span').textContent = document.querySelectorAll('.done').length + ' of ' + cards.length + ' reviewed';
+  return rows;
+}
+document.addEventListener('input',responses);
+responses();
+document.querySelector('button').onclick = () => {
+  const reviewer = document.querySelector('input').value.trim();
+  if (!/^[a-zA-Z0-9_-]{1,40}$/.test(reviewer)) return alert('Use letters, numbers, hyphens or underscores for your alias.');
+  const data = {reviewer, packet:'PACKET_HASH', responses:responses()};
+  if (!data.responses.length) return alert('Review at least one comparison first.');
+  const incomplete = data.responses.find(row => !row.choice || !row.reason);
+  if (incomplete) {
+    const card = cards.find(card => card.dataset.id === incomplete.id);
+    card.open = true;
+    card.scrollIntoView();
+    return alert('Choose a decision and add a reason, or clear both fields.');
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+  link.download = 'patch-review-' + reviewer + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+</script>

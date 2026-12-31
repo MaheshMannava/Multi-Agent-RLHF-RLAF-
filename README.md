@@ -260,6 +260,10 @@ cp reports/repository-ppo/{training.csv,validation.csv,summary.json} runs/figure
 
 </details>
 
+## Progress update · 31 December 2026
+
+I [retested the three distinct passing PPO edits](docs/edge-checks.md) with one additional check per issue. All three still met the original requirements. The Marshmallow patch broke validation of ordinary inputs. Both pvlib patches raised floating-point errors at zero irradiance under strict NumPy settings. Both reference fixes passed the extra checks. These retrospective tests show why the original scores alone cannot establish correctness.
+
 ## Reproduction
 
 The figures, aggregate metrics and [repair ledger](reports/repair.csv) are in this repository. To check the project tooling and verify the expanded result files from the repository root, I use Python 3.12 and the following commands. They require no GPU or model credentials.

@@ -6,6 +6,8 @@ I checked all 11 original Markdown files, verified the three checksum manifests,
 
 The follow-up targets the same 12 training issues with eight frozen coder samples per issue, a prefilled Python fence and a 512-token limit. This is a generation and test-coverage experiment before further PPO training. Results are pending. The original five evaluation issues are excluded from generation.
 
+The [supplemental checks](docs/edge-checks.md) ran in seven isolated Modal CPU jobs. The single distinct training pass and both distinct evaluation passes failed the new tests. Both reference fixes passed. These are retrospective diagnostics. The [human review form](docs/patch-review.md) passed simulated checks. No direct human preferences have been collected.
+
 ## Repository coder PPO completed on 28 December 2026
 
 I trained four Qwen2.5-Coder-1.5B-Instruct LoRA adapters on real, manually localized repository edits using clipped PPO on a Modal A100. The rewards were targeted tests, a HelpSteer3 human-preference proxy, a frozen AI judge and their equal-weight average. The coder alone received updates. All four trained policies and the frozen baseline passed 1/15 attempts on 1/5 reserved issues in each workflow. All passes were on pvlib 1154. None of the adapters added a passing diff. The 12 training and five evaluation issues were disjoint within this pilot but previously seen in the development study. The benchmark test split is untouched.
