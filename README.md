@@ -268,6 +268,10 @@ I then sampled eight edits per issue from the frozen 1.5B coder on the 12 traini
 
 Two of the 53 distinct patches passed the targeted tests. Among 109 pairs, seven compared a passing patch with a failing one, all on just two issues. Both passing patches contained repeated code. I need broader coverage and human review before scaling PPO.
 
+After balancing both patch orders, the AI judge preferred the passing edit in 7/7 mixed pairs and the HelpSteer3 proxy in 6/7. The AI judge chose the same patch in both orders for only 4/7. These seven comparisons reuse just two passing patches.
+
+![Distinct patches and pass–fail pair counts for each of the 12 training issues](reports/signal.png)
+
 [Training signal results](docs/signal.md) · [Per-issue counts](reports/signal.json) · [Human review protocol](docs/patch-review.md)
 
 ## Reproduction

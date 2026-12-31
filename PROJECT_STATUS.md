@@ -8,6 +8,8 @@ The [frozen coder follow-up](docs/signal.md) completed 96 attempts on the 12 tra
 
 The [supplemental checks](docs/edge-checks.md) ran in seven isolated Modal CPU jobs. The single distinct training pass and both distinct evaluation passes failed the new tests. Both reference fixes passed. These are retrospective diagnostics. The [human review form](docs/patch-review.md) passed simulated checks. No direct human preferences have been collected.
 
+The [frozen judge audit](reports/signal-judges.json) covered 109 pairs in both orders. Balanced AI and human-proxy scores favored the passing option on 7/7 and 6/7 mixed pairs respectively. The raw AI choice was consistent across orders on 58/109 pairs overall and 4/7 mixed pairs. Calibrate position sensitivity before using these judgments for larger updates. Private reward weights stayed local. All 59 tests passed in the full environment. The three new guides cover [sampling](docs/signal.md), [regression checks](docs/edge-checks.md) and [human review](docs/patch-review.md).
+
 ## Repository coder PPO completed on 28 December 2026
 
 I trained four Qwen2.5-Coder-1.5B-Instruct LoRA adapters on real, manually localized repository edits using clipped PPO on a Modal A100. The rewards were targeted tests, a HelpSteer3 human-preference proxy, a frozen AI judge and their equal-weight average. The coder alone received updates. All four trained policies and the frozen baseline passed 1/15 attempts on 1/5 reserved issues in each workflow. All passes were on pvlib 1154. None of the adapters added a passing diff. The 12 training and five evaluation issues were disjoint within this pilot but previously seen in the development study. The benchmark test split is untouched.

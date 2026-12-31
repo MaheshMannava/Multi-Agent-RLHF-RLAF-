@@ -1,0 +1,53 @@
+{
+  "pairs": 109,
+  "human_proxy": {
+    "prefer_pass": 6,
+    "prefer_failure": 1,
+    "ties": 0
+  },
+  "ai": {
+    "prefer_pass": 7,
+    "prefer_failure": 0,
+    "ties": 0
+  },
+  "mixed_issues": {
+    "pydicom__pydicom-1694": {
+      "human_proxy": {
+        "prefer_pass": 2,
+        "prefer_failure": 1,
+        "ties": 0
+      },
+      "ai": {
+        "prefer_pass": 3,
+        "prefer_failure": 0,
+        "ties": 0
+      }
+    },
+    "pylint-dev__astroid-1268": {
+      "human_proxy": {
+        "prefer_pass": 4,
+        "prefer_failure": 0,
+        "ties": 0
+      },
+      "ai": {
+        "prefer_pass": 4,
+        "prefer_failure": 0,
+        "ties": 0
+      }
+    }
+  },
+  "ai_order_consistent": 58,
+  "ai_order_ties": 3,
+  "ai_mixed_order_consistent": 4,
+  "metadata": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "torch": "2.6.0+cu124",
+    "max_tokens": 4096,
+    "models": {
+      "Qwen/Qwen2.5-Coder-1.5B-Instruct": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "elapsed_seconds": 147.174440797,
+    "peak_gib": 15.376811504364014
+  }
+}

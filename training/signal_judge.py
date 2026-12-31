@@ -63,16 +63,24 @@ def run(root, launch):
     if heads.shape != (5,1536) or not np.isfinite(heads).all():
         raise ValueError("Bad preference weights")
     votes = []
+    consistent = mixed_consistent = raw_ties = 0
     for job,item in zip(jobs,payload,strict=True):
         rec = records[item["id"]]
         diff = np.subtract(rec["hidden0"],rec["hidden1"])
         human = float(heads.mean(0) @ diff) / max(float(np.linalg.norm(diff)),1e-8)
         ai = (rec["judge0"]-rec["judge1"])/2
+        product = rec["judge0"] * rec["judge1"]
+        consistent += int(product < 0)
+        raw_ties += int(product == 0)
+        if rows[job[0]]["result"]["status"] != rows[job[1]]["result"]["status"]:
+            mixed_consistent += int(product < 0)
         votes.append((*job[:2],human,ai))
     mixed = {rows[i]["uid"] for i,j,_,_ in votes
              if rows[i]["result"]["status"] != rows[j]["result"]["status"]}
     issues = {u:score([v for v in votes if rows[v[0]]["uid"] == u],rows) for u in sorted(mixed)}
-    return dict(pairs=len(jobs), **score(votes,rows), mixed_issues=issues)
+    return dict(pairs=len(jobs), **score(votes,rows), mixed_issues=issues,
+                ai_order_consistent=consistent, ai_order_ties=raw_ties,
+                ai_mixed_order_consistent=mixed_consistent, metadata=data["metadata"])
 
 
 if __name__ == "__main__":

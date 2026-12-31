@@ -49,3 +49,15 @@ The first worker failed at startup because its image lacked the bench package. T
 After inspecting the passes, I checked all 53 diffs for increases in repeated class method names or identical exception types within a try block. The [static screen](../training/signal_screen.py) applied diffs to temporary source files and inspected syntax trees without executing the code. It flagged four diffs for each pattern, including both passes. The pydicom patch repeated an exception handler. The Astroid patch added the requested method but also redefined two existing methods. These flags warrant review. A repeated name can be intentional, and the screen changes no test labels.
 
 Run `python3 -B -m training.signal_screen runs/signal-replay` for the diagnostic. See [aggregate measurements](../reports/signal.json) and [screen counts](../reports/signal-screen.json). The pilot used 77,792 prompt tokens and 9,530 output tokens. Generation took 60.7 seconds inside the GPU worker and candidate checks totaled 166.4 seconds inside the CPU workers. No billing figure was recorded.
+
+## Did the judges prefer the passing edits?
+
+I scored all 109 distinct pairs in both orders. Among the seven mixed pairs, the order-balanced Qwen AI judge favored the passing edit seven times. The HelpSteer3 proxy favored it six times, missing one of three pydicom comparisons. Each signal preferred the Astroid pass over all four alternatives. These comparisons reuse just two passing edits.
+
+The raw AI decision kept the same patch in both orders on **58/109 pairs** and **4/7 mixed pairs**. It switched on 48 pairs and tied in at least one order on three. Consistency requires opposite signs for the raw A-minus-B margins. The balanced score uses the difference in margin strength even when both raw choices favor the same position. Its perfect score on seven comparisons therefore warrants caution. These [judge measurements](../reports/signal-judges.json) are model predictions. No direct human decisions or new training updates are included.
+
+## Recreate the figure offline
+
+Run `.venv/bin/python -B -m training.signal_plot reports/signal.json runs/figure.png` after creating the ignored `runs/` folder. Only the public counts are needed.
+
+![Distinct edits and mixed pairs by training issue](../reports/signal.png)

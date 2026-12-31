@@ -6,13 +6,13 @@ Agreement measures whether a reviewer matches human preferences on Python answer
 
 | Experiment | Evidence | Finding |
 |---|---|---|
-| Frozen training rollouts | [Metrics](signal.json) · [Static screen](signal-screen.json) · [Procedure](../docs/signal.md) | 68 valid attempts out of 96. Seven mixed pairs across two issues. |
+| Frozen training rollouts | [Figure](signal.png) · [Metrics](signal.json) · [Judges](signal-judges.json) · [Static screen](signal-screen.json) · [Procedure](../docs/signal.md) | 68 valid attempts out of 96. Seven mixed pairs across two issues. |
 | Supplemental regression checks | [Seven evaluations](edge-checks.json) · [Method](../docs/edge-checks.md) | All three distinct PPO passes failed an additional check. Both reference fixes passed. |
 | Repository coder PPO | [Results and four plots](repository-ppo/README.md) · [Protocol](../docs/repository-ppo.md) · [Training](repository-ppo/training.csv) · [Validation](repository-ppo/validation.csv) | Each adapter matched the frozen coder on five reserved issues. No new passing diff. |
 | Generation on 17 issues | [Generation counts](repair-generation.json) · [Outcomes](repair01/repairs.png) · [Issue table](repair01/issues.csv) · [Protocol](../docs/repair-study.md) | 40 valid edits from 102 proposals. Four passes on three issues. |
 | Blinded selection | [Selection rates](repair01/selection.png) · [Aggregate metrics](repair01/summary.json) · [Procedure](../docs/bench-ranking.md) | 59 pair comparisons in both orders. Only three eligible issues. |
 
-The [repository checksums](repository-checksums.sha256) cover the aggregate tables, JSON and six figures. See [offline verification](../README.md#reproduction).
+The [follow-up checksums](followup.sha256) cover the new diagnostics and figure. The [repository checksums](repository-checksums.sha256) cover the aggregate tables, JSON and six figures. See [offline verification](../README.md#reproduction).
 
 ## Earlier pilots
 
