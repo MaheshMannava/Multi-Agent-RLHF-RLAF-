@@ -260,20 +260,6 @@ cp reports/repository-ppo/{training.csv,validation.csv,summary.json} runs/figure
 
 </details>
 
-## Progress update · 31 December 2026
-
-I [retested the three distinct passing PPO edits](docs/edge-checks.md) with one additional check per issue. All three still met the original requirements. The Marshmallow patch broke validation of ordinary inputs. Both pvlib patches raised floating-point errors at zero irradiance under strict NumPy settings. Both reference fixes passed the extra checks. These retrospective tests show why the original scores alone cannot establish correctness.
-
-I then sampled eight edits per issue from the frozen 1.5B coder on the 12 training issues. With a prefilled Python fence and a 512-token limit, **68/96 attempts were valid (70.8%)**. The earlier PPO run had 57/144 (39.6%). The model state, decoding and sampling design also changed.
-
-Two of the 53 distinct patches passed the targeted tests. Among 109 pairs, seven compared a passing patch with a failing one, all on just two issues. Both passing patches contained repeated code. I need broader coverage and human review before scaling PPO.
-
-After balancing both patch orders, the AI judge preferred the passing edit in 7/7 mixed pairs and the HelpSteer3 proxy in 6/7. The AI judge chose the same patch in both orders for only 4/7. These seven comparisons reuse just two passing patches.
-
-![Distinct patches and pass–fail pair counts for each of the 12 training issues](reports/signal.png)
-
-[Training signal results](docs/signal.md) · [Per-issue counts](reports/signal.json) · [Human review protocol](docs/patch-review.md)
-
 ## Reproduction
 
 The figures, aggregate metrics and [repair ledger](reports/repair.csv) are in this repository. To check the project tooling and verify the expanded result files from the repository root, I use Python 3.12 and the following commands. They require no GPU or model credentials.
