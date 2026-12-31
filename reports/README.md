@@ -6,6 +6,7 @@ Agreement measures whether a reviewer matches human preferences on Python answer
 
 | Experiment | Evidence | Finding |
 |---|---|---|
+| New development controls | [Training pool](expanded-training.json) · [Evaluation set](fresh-controls.json) · [Protocol](../docs/multiseed.md) | 12 additional training issues and ten separate evaluation issues. These are setup checks. |
 | Frozen training rollouts | [Figure](signal.png) · [Metrics](signal.json) · [Judges](signal-judges.json) · [Static screen](signal-screen.json) · [Procedure](../docs/signal.md) | 68 valid attempts out of 96. Seven mixed pairs across two issues. |
 | Supplemental regression checks | [Seven evaluations](edge-checks.json) · [Method](../docs/edge-checks.md) | All three distinct PPO passes failed an additional check. Both reference fixes passed. |
 | Repository coder PPO | [Results and four plots](repository-ppo/README.md) · [Protocol](../docs/repository-ppo.md) · [Training](repository-ppo/training.csv) · [Validation](repository-ppo/validation.csv) | Each adapter matched the frozen coder on five reserved issues. No new passing diff. |

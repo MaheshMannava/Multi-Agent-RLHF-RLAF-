@@ -2,7 +2,7 @@
 
 ## Expanding execution-reward PPO
 
-Three independent seeds are running with eight samples per training issue. New development issues outside Lite are being checked separately for training and evaluation. Repeated methods and exception handlers now block rewards, and Marshmallow 1343 requires the additional field-binding check. Results are pending.
+Three independent seeds are running with eight samples per training issue. I verified [12 additional training issues](docs/expanded-training.md) and [ten fresh evaluation issues](docs/fresh.md) outside Lite. The [training protocol](docs/multiseed.md) uses 24 training issues in total. Repeated methods and exception handlers now block rewards, and Marshmallow 1343 requires the additional field-binding check. Results are pending.
 
 The [human calibration analysis](docs/calibration.md) matched all 109 blinded pairs across 11 issues. There are zero submitted ratings. Human review is deferred. No calibrated rewards enter this run.
 

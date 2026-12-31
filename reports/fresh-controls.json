@@ -1,0 +1,149 @@
+{
+    "dataset": "SWE-bench/SWE-bench",
+    "split": "dev",
+    "parquet_sha256": "7812438935be9cbe36049b93c73412d523fb07251bd255813168c38c5fc92454",
+    "screened": 10,
+    "valid": 10,
+    "issues": {
+        "pvlib__pvlib-python-1191": {
+            "commit": "0415365031ca8d0b2867f2a2877e0ad9d7098ffc",
+            "archive_sha256": "561e58259213d809c9038713eaf4c9fa34c5e5841d93b905ddc728b14ae4d516",
+            "window": [
+                "pvlib/irradiance.py",
+                180,
+                183
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 88,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pvlib__pvlib-python-1349": {
+            "commit": "aba071f707f9025882e57f3e55cc9e3e90e869b2",
+            "archive_sha256": "4da7617b03be2aeff9cdcfb344e2853d3d7d1c28ab66988260bc711c4c5d264d",
+            "window": [
+                "pvlib/spectrum/spectrl2.py",
+                360,
+                363
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 4,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pydicom__pydicom-1050": {
+            "commit": "00c248441ffb8b7d46c6d855b723e696a8f5aada",
+            "archive_sha256": "7ca3aef95b5fee0e379d86913bc77847eca92a625793c3b55b78ecafa65df392",
+            "window": [
+                "pydicom/dataelem.py",
+                744,
+                746
+            ],
+            "status": "valid",
+            "target": 2,
+            "preserved": 102,
+            "base_failures": 2,
+            "reference_failures": 0
+        },
+        "pydicom__pydicom-1192": {
+            "commit": "1f099ae0f75f0e2ed402a21702e584aac54a30ef",
+            "archive_sha256": "31135389f69fa2619a82317c0345aec884b144c5380a073ee7630437531e3b9f",
+            "window": [
+                "pydicom/charset.py",
+                638,
+                643
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 56,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pydicom__pydicom-1194": {
+            "commit": "5e70c1dfe09820023fec519dac4c51bebcb7f60d",
+            "archive_sha256": "0341ef66c3bc8d2e02dbe6a7ac2fa46c84ead3d8af08cfea1eb90871b906bc1c",
+            "window": [
+                "pydicom/filewriter.py",
+                91,
+                95
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 157,
+            "base_failures": 6,
+            "reference_failures": 5
+        },
+        "pydicom__pydicom-1539": {
+            "commit": "a125a02132c2db5ff5cad445e4722802dd5a8d55",
+            "archive_sha256": "4a81b2fd8220dc791752d70ecb9ba4537d31416cf1c21e2152563194ca690bf8",
+            "window": [
+                "pydicom/filewriter.py",
+                275,
+                275
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 158,
+            "base_failures": 6,
+            "reference_failures": 5
+        },
+        "pydicom__pydicom-1562": {
+            "commit": "e1a035a88fe36d466579b2f3940bde5b8b1bc84d",
+            "archive_sha256": "e2a2ec19f28302b62a4f93b30ae4e00f7df2f89392f1a1d93d39e7b83e8569c1",
+            "window": [
+                "pydicom/datadict.py",
+                422,
+                422
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 16,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pydicom__pydicom-1633": {
+            "commit": "98ac88706e7ab17cd279c94949ac6af4e87f341d",
+            "archive_sha256": "7a8aa6879f5624fd6ea08a5da7cbe0eb06bce64c743c2f58f2c2166060145a4d",
+            "window": [
+                "pydicom/valuerep.py",
+                877,
+                892
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 315,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pylint-dev__astroid-1903": {
+            "commit": "344454c8ee25d41a4ce12980bc85ba604b7835dd",
+            "archive_sha256": "cfea770172f51c5a8ad6287e0c1cc1d4179c74ceac8a4711c7e2d82ececc52dd",
+            "window": [
+                "astroid/brain/brain_builtin_inference.py",
+                953,
+                959
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 16,
+            "base_failures": 1,
+            "reference_failures": 0
+        },
+        "pylint-dev__astroid-2240": {
+            "commit": "514991036806e9cda2b12cef8ab3184ac373bd6c",
+            "archive_sha256": "dab3aa6573923bf4d83404199f825aa8a2b2bb25ba194df3f1d6d52a84fe16eb",
+            "window": [
+                "astroid/nodes/node_classes.py",
+                784,
+                784
+            ],
+            "status": "valid",
+            "target": 1,
+            "preserved": 182,
+            "base_failures": 1,
+            "reference_failures": 0
+        }
+    }
+}

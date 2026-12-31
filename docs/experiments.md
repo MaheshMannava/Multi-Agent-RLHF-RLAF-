@@ -1,5 +1,7 @@
 # Experiment guide
 
+For the [multi-seed execution-reward study](multiseed.md), start with the [new development controls](fresh.md) and [additional training set](expanded-training.md).
+
 Start with [repository coder PPO](repository-ppo.md) for training, [the 17-issue study](repair-study.md) for patch generation and [blinded ranking](bench-ranking.md) for selection. The commands below describe the earlier local workflow and the reviewer pilot.
 
 The [supplemental tests](edge-checks.md) check three historical passes against additional cases. The [human review workflow](patch-review.md) records direct judgments separately from test results and proxy rewards. The [calibration procedure](calibration.md) evaluates confidence on issues held out from fitting once actual ratings arrive.
