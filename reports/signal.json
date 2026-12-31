@@ -1,0 +1,170 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137
+  ],
+  "budget": 512,
+  "generation_seconds": 60.71566009199999,
+  "summed_check_seconds": 166.389,
+  "input_tokens": 77792,
+  "output_tokens": 9530,
+  "validation": {
+    "valid": 68,
+    "syntax": 16,
+    "format": 3,
+    "unchanged": 9
+  },
+  "overall": {
+    "attempts": 96,
+    "valid": 68,
+    "distinct": 53,
+    "passed": 2,
+    "distinct_passes": 2,
+    "solved": 2,
+    "pairs": 109,
+    "mixed_pairs": 7,
+    "mixed_issues": 2
+  },
+  "issues": {
+    "pydicom__pydicom-901": {
+      "attempts": 8,
+      "valid": 8,
+      "distinct": 7,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 21,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pydicom__pydicom-1694": {
+      "attempts": 8,
+      "valid": 5,
+      "distinct": 4,
+      "passed": 1,
+      "distinct_passes": 1,
+      "solved": 1,
+      "pairs": 6,
+      "mixed_pairs": 3,
+      "mixed_issues": 1
+    },
+    "pvlib__pvlib-python-1072": {
+      "attempts": 8,
+      "valid": 8,
+      "distinct": 2,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 1,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pylint-dev__astroid-1978": {
+      "attempts": 8,
+      "valid": 7,
+      "distinct": 7,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 21,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pvlib__pvlib-python-1707": {
+      "attempts": 8,
+      "valid": 5,
+      "distinct": 5,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 10,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pylint-dev__astroid-1333": {
+      "attempts": 8,
+      "valid": 5,
+      "distinct": 4,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 6,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "marshmallow-code__marshmallow-1343": {
+      "attempts": 8,
+      "valid": 1,
+      "distinct": 1,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 0,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pylint-dev__astroid-1268": {
+      "attempts": 8,
+      "valid": 7,
+      "distinct": 5,
+      "passed": 1,
+      "distinct_passes": 1,
+      "solved": 1,
+      "pairs": 10,
+      "mixed_pairs": 4,
+      "mixed_issues": 1
+    },
+    "pvlib__pvlib-python-1606": {
+      "attempts": 8,
+      "valid": 5,
+      "distinct": 5,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 10,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pydicom__pydicom-1139": {
+      "attempts": 8,
+      "valid": 8,
+      "distinct": 6,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 15,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pylint-dev__astroid-1196": {
+      "attempts": 8,
+      "valid": 5,
+      "distinct": 4,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 6,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    },
+    "pydicom__pydicom-1413": {
+      "attempts": 8,
+      "valid": 4,
+      "distinct": 3,
+      "passed": 0,
+      "distinct_passes": 0,
+      "solved": 0,
+      "pairs": 3,
+      "mixed_pairs": 0,
+      "mixed_issues": 0
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 I checked all 11 original Markdown files, verified the three checksum manifests, replayed both repository reports and checked 30 cached reviewer policies. All 44 original unit tests passed. The original repository PPO run had 72 format rejections, including 46 responses that reached the 128-token cap.
 
-The follow-up targets the same 12 training issues with eight frozen coder samples per issue, a prefilled Python fence and a 512-token limit. This is a generation and test-coverage experiment before further PPO training. Results are pending. The original five evaluation issues are excluded from generation.
+The [frozen coder follow-up](docs/signal.md) completed 96 attempts on the 12 training issues. The five reserved issues were excluded. Of 68 valid attempts, 53 were distinct and two passed targeted tests. Seven of 109 distinct pairs had different pass outcomes, concentrated on two issues. A post-hoc syntax tree check flagged repeated code in both passing patches. These are real model results with no new PPO updates. The first worker failed during startup. Private `runs/signal02` contains the completed run and blinded review packet.
 
 The [supplemental checks](docs/edge-checks.md) ran in seven isolated Modal CPU jobs. The single distinct training pass and both distinct evaluation passes failed the new tests. Both reference fixes passed. These are retrospective diagnostics. The [human review form](docs/patch-review.md) passed simulated checks. No direct human preferences have been collected.
 
@@ -16,7 +16,7 @@ Across 144 training attempts, only 57 valid edits and 21 pair comparisons were a
 
 [Results and four figures](reports/repository-ppo/README.md) · [Protocol and reproduction](docs/repository-ppo.md) · [Optimizer data](reports/repository-ppo/training.csv) · [Validation](reports/repository-ppo/validation.csv)
 
-Next, improve format validity and collect more distinct training alternatives with pass–fail contrasts before scaling PPO. Add stronger regression checks and reserve fresh issues for multi-seed evaluation. These steps have not run.
+The December 31 follow-up above investigated format validity, pass–fail contrasts and additional regression checks. Fresh multi-seed evaluation remains open.
 
 ## Repository study completed on 28 December 2026
 
@@ -92,8 +92,8 @@ Commands and setup details are in `docs/experiments.md` and `docs/local-pipeline
 
 ## Next steps
 
-1. Improve output validity on training issues, increase the number of distinct edits and report how often a comparison contains one passing and one failing option.
-2. Add tests for variable binding and numerical edge cases that the selected files missed. Keep human patch reviews separate from model predictions, dataset preferences and test outcomes.
+1. Test prompts that discourage repeating surrounding code. Seek pass–fail comparisons on more independent training issues before scaling PPO.
+2. Include the new binding and zero-input checks in future evaluation controls and investigate the repeated code flagged in this pilot. Keep human patch reviews separate from model predictions, dataset preferences and test outcomes.
 3. Collect direct human ratings of repository patches and check judge reliability with a separately calibrated model.
 4. Repeat matched PPO experiments with multiple seeds and fresh evaluation issues. Record token usage and compute cost. Keep the benchmark test split untouched during development.
 

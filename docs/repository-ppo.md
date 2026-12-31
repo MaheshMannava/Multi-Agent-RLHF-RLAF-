@@ -1,5 +1,7 @@
 # PPO for localized repository edits
 
+The [follow-up sampling pilot](signal.md) and [retrospective regression checks](edge-checks.md) are separate studies. The protocol below describes the original four adapters.
+
 ## Question and design
 
 Does updating the coder on real repository edits change the chance of passing a regression test on other issues? This pilot compares four feedback sources with a frozen Qwen2.5-Coder-1.5B-Instruct baseline. Only the coder receives gradient updates. This is separate from [reviewer PPO and the synthetic operator task](extension.md).
