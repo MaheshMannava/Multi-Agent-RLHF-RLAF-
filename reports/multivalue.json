@@ -1,0 +1,17 @@
+{
+  "base": {
+    "targets_passed": 0,
+    "lost": 0,
+    "extra": "pass"
+  },
+  "reference": {
+    "targets_passed": 3,
+    "lost": 0,
+    "extra": "pass"
+  },
+  "candidate": {
+    "targets_passed": 3,
+    "lost": 0,
+    "extra": "failure"
+  }
+}

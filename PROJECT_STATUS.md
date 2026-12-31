@@ -2,7 +2,7 @@
 
 ## Expanding execution-reward PPO
 
-Three independent seeds are running with eight samples per training issue. I verified [12 additional training issues](docs/expanded-training.md) and [ten fresh evaluation issues](docs/fresh.md) outside Lite. The [training protocol](docs/multiseed.md) uses 24 training issues in total. Repeated methods and exception handlers now block rewards, and Marshmallow 1343 requires the additional field-binding check. The [retrospective replay](reports/gate-replay.json) confirms that the new rule would have rejected 11 of the earlier frozen attempts, including both passing examples. Training and fresh evaluation results are pending.
+Three independent seeds are running with eight samples per training issue. I verified [12 additional training issues](docs/expanded-training.md) and [ten fresh evaluation issues](docs/fresh.md) outside Lite. The [training protocol](docs/multiseed.md) uses 24 training issues in total. Repeated methods and exception handlers now block rewards, and Marshmallow 1343 requires the additional field-binding check. The [retrospective replay](reports/gate-replay.json) confirms that the new rule would have rejected 11 of the earlier frozen attempts, including both passing examples. Training and fresh evaluation are in progress. One seed 19 training pass on pydicom 1413 failed a [supplemental check](reports/multivalue.json) for multi-valued strings that the base and reference both passed. This retrospective finding did not change the reward.
 
 The [human calibration analysis](docs/calibration.md) matched all 109 blinded pairs across 11 issues. There are zero submitted ratings. Human review is deferred. No calibrated rewards enter this run.
 

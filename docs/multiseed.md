@@ -54,3 +54,9 @@ The primary comparison averages issue coverage across the three final policies a
 python3 -B -m training.paired_eval runs/multiseed-replication/summary.json
 .venv/bin/python -B -m training.multiseed_plot runs/multiseed-replication/summary.json runs/multiseed-replication/results.png
 ```
+
+## Retrospective check of a training pass
+
+In batch four, seed 19 received a positive test reward on pydicom 1413. The patch inserted a local function where the setter previously split multi-valued strings. I added a separate check that a two-component Image Type code string retains both components. The original base and reference passed the added test. The generated edit passed the three original target checks and preserved the required base passes, but failed the new test. This is a confirmed regression that the original reward missed.
+
+The [three supplemental results](../reports/multivalue.json) were collected after inspecting this pass. They did not change any gradients, model selection or evaluation outcomes. For the original private run, `python3 -B -m bench.check_multivalue runs/multi01` replays the saved results. The first execution with `--launch` runs three paid isolated jobs and requires this specific training pass.
